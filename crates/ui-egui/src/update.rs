@@ -35,15 +35,17 @@ use solidcraft_theme::Tokens;
 pub const STORE_BUILD: bool = cfg!(feature = "mas");
 
 /// The repository releases come from.
-pub const REPO: &str = "andrej-cds/CDS-SolidCraft";
+pub const REPO: &str = "andrej-cds/SolidLab";
 /// The one request an update check makes.
-pub const LATEST_API: &str = "https://api.github.com/repos/andrej-cds/CDS-SolidCraft/releases/latest";
+pub const LATEST_API: &str = "https://api.github.com/repos/andrej-cds/SolidLab/releases/latest";
 /// Where Download goes when no package fits this installation.
-pub const RELEASES_PAGE: &str = "https://github.com/andrej-cds/CDS-SolidCraft/releases/latest";
+pub const RELEASES_PAGE: &str = "https://github.com/andrej-cds/SolidLab/releases/latest";
 /// Release pages and assets must be on GitHub, under this repository. The repository is moving
 /// to the `tangency-labs` organisation, so releases may name either owner (the API request stays
 /// on the old name, which GitHub redirects after a transfer).
-const RELEASE_PREFIXES: [&str; 3] = [
+const RELEASE_PREFIXES: [&str; 4] = [
+    "https://github.com/andrej-cds/SolidLab/releases/",
+    // The repository's earlier name, which older releases and their links still carry.
     "https://github.com/andrej-cds/CDS-SolidCraft/releases/",
     "https://github.com/bherbruck/solidcraft/releases/",
     "https://github.com/tangency-labs/solidcraft/releases/",
@@ -108,7 +110,7 @@ pub fn comparable(v: &semver::Version) -> semver::Version {
 /// candidate and nightly releases are all tagged `v<version>`), else, for a development build or
 /// a string that is not a version, the release history.
 pub fn release_notes_url(version: &str, release_build: bool) -> String {
-    const HISTORY: &str = "https://github.com/andrej-cds/CDS-SolidCraft/releases";
+    const HISTORY: &str = "https://github.com/andrej-cds/SolidLab/releases";
     if release_build && parse_version(version).is_some() && version.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+')) {
         format!("{HISTORY}/tag/v{version}")
     } else {
@@ -480,7 +482,7 @@ impl InstallKind {
 }
 
 /// The release asset that installs or replaces this installation, by its fixed name
-/// (docs/releasing.md: `solidcraft-windows-x64.msi`, `solidcraft-linux-x86_64.AppImage`, …), or
+/// (`SolidLab-windows-x64.msi`, `SolidLab-macos-universal.dmg`; the Linux packages keep `solidcraft-linux-x86_64.AppImage`, …), or
 /// the versioned name for the packages without one. `arch` is `std::env::consts::ARCH`.
 pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<String> {
     let unix = match arch {
@@ -501,13 +503,13 @@ pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<Strin
         InstallKind::Deb { .. } => format!("solidcraft-linux-{}.deb", unix?),
         InstallKind::Rpm => format!("solidcraft-linux-{}.rpm", unix?),
         InstallKind::LinuxTarball => format!("solidcraft-{version}-linux-{}.tar.gz", unix?),
-        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("solidcraft-windows-{}.msi", windows?),
-        InstallKind::WindowsPortable => format!("solidcraft-windows-{}-portable.zip", windows?),
+        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("SolidLab-windows-{}.msi", windows?),
+        InstallKind::WindowsPortable => format!("SolidLab-windows-{}-portable.zip", windows?),
         // The lone .exe updates from the portable zip: the same solidcraft.exe, compressed (the
         // raw x64 .exe is 2-3 times the download). Releases without the zip fall back to the .exe
         // (`Release::asset_for`).
-        InstallKind::WindowsExe => format!("solidcraft-windows-{}-portable.zip", windows?),
-        InstallKind::MacApp(_) => format!("solidcraft-macos-{}.dmg", unix?),
+        InstallKind::WindowsExe => format!("SolidLab-windows-{}-portable.zip", windows?),
+        InstallKind::MacApp(_) => format!("SolidLab-macos-{}.dmg", unix?),
         InstallKind::Dev | InstallKind::Web | InstallKind::Other => return None,
     })
 }
@@ -608,10 +610,18 @@ impl Release {
     /// The asset that fits `kind` on `arch`, if this release has it.
     pub fn asset_for(&self, kind: &InstallKind, arch: &str) -> Option<&Asset> {
         let name = asset_name(kind, arch, self.version())?;
-        self.assets.iter().find(|a| a.name == name).or_else(|| {
+        let find = |wanted: &str| self.assets.iter().find(|a| a.name == wanted);
+        // Releases from before the SolidLab file names carry the same file as `solidcraft-…`.
+        let legacy = name.strip_prefix("SolidLab-").map(|rest| format!("solidcraft-{rest}"));
+        // The Mac build is published as one universal disk image for both processors.
+        let universal = matches!(kind, InstallKind::MacApp(_)).then(|| "SolidLab-macos-universal.dmg");
+        find(&name).or_else(|| legacy.as_deref().and_then(find)).or_else(|| universal.and_then(find)).or_else(|| {
             // A release without the portable zip: the raw x64 .exe it has always had.
-            let lone = format!("SolidCraft-{}-windows-x64.exe", self.version());
-            (*kind == InstallKind::WindowsExe && arch == "x86_64").then(|| self.assets.iter().find(|a| a.name == lone)).flatten()
+            if *kind != InstallKind::WindowsExe || arch != "x86_64" {
+                return None;
+            }
+            let version = self.version();
+            find(&format!("SolidLab-{version}-windows-x64.exe")).or_else(|| find(&format!("SolidCraft-{version}-windows-x64.exe")))
         })
     }
 

@@ -75,8 +75,8 @@
     <Icon Id="SolidcraftIcon.exe" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="SolidcraftIcon.exe" />
     <Property Id="ARPURLINFOABOUT" Value="https://docs.solidcraft.io/" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/andrej-cds/CDS-SolidCraft/releases" />
-    <Property Id="ARPHELPLINK" Value="https://github.com/andrej-cds/CDS-SolidCraft/issues" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/andrej-cds/SolidLab/releases" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/andrej-cds/SolidLab/issues" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="INSTALLFOLDER" Name="SolidCraft" />

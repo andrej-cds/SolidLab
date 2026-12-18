@@ -188,7 +188,7 @@ fn per_user_msi_install_is_told_apart() {
     assert_eq!(kind(Some(r"C:\Users\a b\AppData\Local\Programs\"), Some(here)), InstallKind::WindowsMsiPerUser);
     assert_eq!(kind(Some(here), Some(r"C:\Users\a b\AppData\Local\Programs")), InstallKind::WindowsMsi);
     assert_eq!(kind(None, None), InstallKind::WindowsPortable);
-    assert_eq!(asset_name(&InstallKind::WindowsMsiPerUser, "x86_64", "0.51.0").as_deref(), Some("solidcraft-windows-x64.msi"));
+    assert_eq!(asset_name(&InstallKind::WindowsMsiPerUser, "x86_64", "0.51.0").as_deref(), Some("SolidLab-windows-x64.msi"));
 }
 
 /// The assets of v0.10.0, as published.
@@ -226,6 +226,37 @@ fn release() -> Release {
         "html_url": "https://github.com/bherbruck/solidcraft/releases/tag/v0.10.0", "draft": false, "prerelease": false, "assets": assets,
     });
     Release::parse(body.to_string().as_bytes()).unwrap()
+}
+
+/// Releases of the SolidLab fork name the Windows and macOS files `SolidLab-…`; the earlier
+/// `solidcraft-…` names still work for releases made before.
+#[test]
+fn solidlab_named_files_are_found() {
+    let names = [
+        "SolidLab-0.67.1-windows-x64.msi",
+        "SolidLab-windows-x64.msi",
+        "SolidLab-windows-x64-portable.zip",
+        "SolidLab-0.67.1-windows-x64.exe",
+        "SolidLab-macos-universal.dmg",
+    ];
+    let assets: Vec<Value> = names
+        .iter()
+        .map(|n| json!({"name": n, "size": 10, "browser_download_url": format!("https://github.com/andrej-cds/SolidLab/releases/download/v0.67.1/{n}")}))
+        .collect();
+    let body = json!({
+        "tag_name": "v0.67.1", "name": "SolidLab v0.67.1", "body": "", "draft": false, "prerelease": false,
+        "html_url": "https://github.com/andrej-cds/SolidLab/releases/tag/v0.67.1", "assets": assets,
+    });
+    let mut r = Release::parse(body.to_string().as_bytes()).unwrap();
+    assert_eq!(r.assets.len(), names.len());
+    let name = |r: &Release, k: InstallKind, arch: &str| r.asset_for(&k, arch).map(|a| a.name.clone());
+    assert_eq!(name(&r, InstallKind::WindowsMsi, "x86_64").as_deref(), Some("SolidLab-windows-x64.msi"));
+    assert_eq!(name(&r, InstallKind::WindowsPortable, "x86_64").as_deref(), Some("SolidLab-windows-x64-portable.zip"));
+    assert_eq!(name(&r, InstallKind::WindowsExe, "x86_64").as_deref(), Some("SolidLab-windows-x64-portable.zip"));
+    assert_eq!(name(&r, InstallKind::MacApp("/A.app".into()), "aarch64").as_deref(), Some("SolidLab-macos-universal.dmg"));
+    assert_eq!(name(&r, InstallKind::MacApp("/A.app".into()), "x86_64").as_deref(), Some("SolidLab-macos-universal.dmg"));
+    r.assets.retain(|a| !a.name.ends_with("-portable.zip"));
+    assert_eq!(name(&r, InstallKind::WindowsExe, "x86_64").as_deref(), Some("SolidLab-0.67.1-windows-x64.exe"));
 }
 
 #[test]
@@ -1201,7 +1232,7 @@ fn releases_under_either_owner_are_accepted() {
         )
         .unwrap()
     };
-    for owner in ["andrej-cds/CDS-SolidCraft", "bherbruck/solidcraft", "tangency-labs/solidcraft"] {
+    for owner in ["andrej-cds/SolidLab", "andrej-cds/CDS-SolidCraft", "bherbruck/solidcraft", "tangency-labs/solidcraft"] {
         let r = parse(owner);
         assert_eq!(r.page, format!("https://github.com/{owner}/releases/tag/v1.0.0"));
         assert_eq!(r.assets.len(), 1, "{owner}");
@@ -1221,12 +1252,12 @@ fn releases_under_either_owner_are_accepted() {
 fn the_version_links_to_its_release_notes() {
     // A release build opens the page of its own release; stable, candidate and nightly tags all exist.
     for v in ["0.17.0", "0.21.0-rc.2", "0.20.0-nightly.20261023.69.1"] {
-        assert_eq!(release_notes_url(v, true), format!("https://github.com/andrej-cds/CDS-SolidCraft/releases/tag/v{v}"));
+        assert_eq!(release_notes_url(v, true), format!("https://github.com/andrej-cds/SolidLab/releases/tag/v{v}"));
     }
     // A development build has no release of its own: the release history, which is what the issue asks for.
-    assert_eq!(release_notes_url("0.17.0", false), "https://github.com/andrej-cds/CDS-SolidCraft/releases");
+    assert_eq!(release_notes_url("0.17.0", false), "https://github.com/andrej-cds/SolidLab/releases");
     // Anything that is not a version never ends up in a URL.
-    assert_eq!(release_notes_url("0.1/../../x", true), "https://github.com/andrej-cds/CDS-SolidCraft/releases");
+    assert_eq!(release_notes_url("0.1/../../x", true), "https://github.com/andrej-cds/SolidLab/releases");
 }
 
 #[test]

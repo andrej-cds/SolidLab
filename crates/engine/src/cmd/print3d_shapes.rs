@@ -2,7 +2,7 @@
 //! Supershape (Gielis' superformula), NACA four-digit airfoils and airfoil `.dat` files, a gyroid
 //! sheet as a closed triangle mesh, and binary STL bytes for meshes that join the design.
 
-use solidcore_record::{Vec2, Vec3};
+use solidcraft_kernel::api::record::{Vec2, Vec3};
 use solidcraft_geom::{Vec2Geom, Vec3Geom};
 
 /// The superformula's radius at angle `phi`, or `None` where it is not a finite positive number.
