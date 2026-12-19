@@ -2,14 +2,15 @@
 //! Supershape (Gielis' superformula), NACA four-digit airfoils and airfoil `.dat` files, a gyroid
 //! sheet as a closed triangle mesh, and binary STL bytes for meshes that join the design.
 
-use solidcraft_kernel::api::record::{Vec2, Vec3};
+use cad_geom::det::DetMath;
 use solidcraft_geom::{Vec2Geom, Vec3Geom};
+use solidcraft_kernel::api::record::{Vec2, Vec3};
 
 /// The superformula's radius at angle `phi`, or `None` where it is not a finite positive number.
 pub fn superformula(phi: f64, m: f64, n1: f64, n2: f64, n3: f64, a: f64, b: f64) -> Option<f64> {
-    let t1 = ((m * phi / 4.0).cos() / a).abs().powf(n2);
-    let t2 = ((m * phi / 4.0).sin() / b).abs().powf(n3);
-    let r = (t1 + t2).powf(-1.0 / n1);
+    let t1 = ((m * phi / 4.0).det_cos() / a).abs().det_powf(n2);
+    let t2 = ((m * phi / 4.0).det_sin() / b).abs().det_powf(n3);
+    let r = (t1 + t2).det_powf(-1.0 / n1);
     (r.is_finite() && r > 0.0).then_some(r)
 }
 
@@ -20,7 +21,7 @@ pub fn supershape_outline(m: f64, n1: f64, n2: f64, n3: f64, a: f64, b: f64, siz
     for i in 0..samples {
         let phi = std::f64::consts::TAU * i as f64 / samples as f64;
         let r = superformula(phi, m, n1, n2, n3, a, b)?;
-        pts.push(Vec2::new(r * phi.cos(), r * phi.sin()));
+        pts.push(Vec2::new(r * phi.det_cos(), r * phi.det_sin()));
     }
     let far = pts.iter().map(|p| p.len()).fold(0.0_f64, f64::max);
     if !(far > 1e-12) {
@@ -43,7 +44,7 @@ pub fn supershape_solid(m: f64, n1: f64, n2: f64, n3: f64, a: f64, b: f64, size:
         for (j, p) in row.iter_mut().enumerate() {
             let phi = -PI + 2.0 * PI * j as f64 / LON as f64;
             let r1 = superformula(phi, m, n1, n2, n3, a, b)?;
-            *p = Vec3::new(r1 * phi.cos() * r2 * theta.cos(), r1 * phi.sin() * r2 * theta.cos(), r2 * theta.sin());
+            *p = Vec3::new(r1 * phi.det_cos() * r2 * theta.det_cos(), r1 * phi.det_sin() * r2 * theta.det_cos(), r2 * theta.det_sin());
         }
     }
     // The poles are single points.
@@ -88,7 +89,7 @@ pub fn naca4(code: &str, per_side: usize) -> Option<Vec<Vec2>> {
         return None;
     }
     let at = |x: f64| -> (Vec2, Vec2) {
-        let yt = 5.0 * t * (0.2969 * x.sqrt() - 0.1260 * x - 0.3516 * x * x + 0.2843 * x.powi(3) - 0.1015 * x.powi(4));
+        let yt = 5.0 * t * (0.2969 * x.sqrt() - 0.1260 * x - 0.3516 * x * x + 0.2843 * x.det_powi(3) - 0.1015 * x.det_powi(4));
         let (yc, dyc) = if m > 0.0 && p > 0.0 {
             if x < p {
                 (m / (p * p) * (2.0 * p * x - x * x), 2.0 * m / (p * p) * (p - x))
@@ -98,10 +99,10 @@ pub fn naca4(code: &str, per_side: usize) -> Option<Vec<Vec2>> {
         } else {
             (0.0, 0.0)
         };
-        let th = dyc.atan();
-        (Vec2::new(x - yt * th.sin(), yc + yt * th.cos()), Vec2::new(x + yt * th.sin(), yc - yt * th.cos()))
+        let th = dyc.det_atan();
+        (Vec2::new(x - yt * th.det_sin(), yc + yt * th.det_cos()), Vec2::new(x + yt * th.det_sin(), yc - yt * th.det_cos()))
     };
-    let xs: Vec<f64> = (0..per_side).map(|i| (1.0 - (std::f64::consts::PI * i as f64 / (per_side - 1) as f64).cos()) / 2.0).collect();
+    let xs: Vec<f64> = (0..per_side).map(|i| (1.0 - (std::f64::consts::PI * i as f64 / (per_side - 1) as f64).det_cos()) / 2.0).collect();
     let mut out: Vec<Vec2> = xs.iter().rev().map(|x| at(*x).0).collect();
     out.extend(xs.iter().skip(1).map(|x| at(*x).1));
     Some(out)
@@ -151,7 +152,7 @@ pub fn airfoil_dat(text: &str) -> Option<Vec<Vec2>> {
 /// The gyroid's value at `p` for cells of `k = 2π / cell`.
 fn gyroid(p: Vec3, k: f64) -> f64 {
     let (x, y, z) = (p.x * k, p.y * k, p.z * k);
-    x.sin() * y.cos() + y.sin() * z.cos() + z.sin() * x.cos()
+    x.det_sin() * y.det_cos() + y.det_sin() * z.det_cos() + z.det_sin() * x.det_cos()
 }
 
 /// A gyroid sheet of wall thickness `wall` and cell size `cell`, filling the box from `min` of
@@ -296,7 +297,7 @@ pub fn hexagon(c: Vec2, r: f64) -> Vec<Vec2> {
     (0..6)
         .map(|i| {
             let a = std::f64::consts::FRAC_PI_6 + std::f64::consts::FRAC_PI_3 * i as f64;
-            Vec2::new(c.x + r * a.cos(), c.y + r * a.sin())
+            Vec2::new(c.x + r * a.det_cos(), c.y + r * a.det_sin())
         })
         .collect()
 }

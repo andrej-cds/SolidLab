@@ -57,12 +57,16 @@ pub struct Action {
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum NavigationAction {
     LookAtSelection,
-    SetProjection { perspective: bool },
+    SetProjection {
+        perspective: bool,
+    },
     ToggleLineWidth,
     /// The 1:1 button (CDS fork): the model at its real size on the screen.
     ToggleTrueScale,
     SheetActualSize,
     SheetFit,
     ResetBar,
-    RemoveSlot { slot: NodeId },
+    RemoveSlot {
+        slot: NodeId,
+    },
 }

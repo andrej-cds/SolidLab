@@ -1274,7 +1274,8 @@ jobs:
           # (a build error, a bad filter) and fails the step at once.
           # CDS fork: only the fork's own packages, library tests only, and from the engine just
           # the tests of what the fork changed (print tools, materials, bill of materials).
-          scope=(-p solidcraft-ui-egui -p solidcraft-ui-kit -p solidcraft-theme -p solidcraft-look -p solidcraft-io -p solidcraft -p solidcraft-engine --lib)
+          scope=(-p solidcraft-ui-egui -p solidcraft-ui-kit -p solidcraft-theme -p solidcraft-look -p solidcraft-io -p solidcraft -p solidcraft-engine)
+          kinds=(--lib)
           base="($base) & (not package(=solidcraft-engine) | test(/print3d|material|bom|inspect/))"
           status=0
           # Test targets only (--lib --bins --tests): no example has tests, and building the

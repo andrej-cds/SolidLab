@@ -8,8 +8,8 @@ use solidcraft_engine::doc::expr::Kind as ValueKind;
 
 use crate::SolveApp;
 use crate::dialogs::Kind;
-use crate::selection::{BODIES, EDGES, PLANAR_FACES, SelInput};
 use crate::dialogs::tool_body::ToolBody;
+use crate::selection::{BODIES, EDGES, PLANAR_FACES, SelInput};
 use crate::tool_form::Field as ToolField;
 
 /// One field of a dialog.
