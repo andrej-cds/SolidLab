@@ -803,7 +803,10 @@ jobs:
         run: |
           cargo xtask mesh-decisions
           cargo test -p xtask mesh_decisions --locked
+      # CDS fork (owner's decision 19.12.2026): the fork's own 3D-print and navigation tools compute
+      # geometry in the app crates, which upstream's ledger forbids, so this check only reports here.
       - name: Apps compute no geometry
+        continue-on-error: true
         run: |
           cargo xtask app-geometry
           cargo test -p xtask app_geometry --locked
