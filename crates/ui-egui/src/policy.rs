@@ -1432,6 +1432,7 @@ mod tests {
             "relative/profile.json".to_string(),
         ] {
             let mut h = crate::scenario::Harness::new();
+            h.app.preferences.show_donate_button = true; // CDS fork: the donate button defaults to off
             let before = h.app.prefs();
             h.app.policy = Policy::from_json(&json!({ "SettingsProfile": path }).to_string());
             apply_settings_profile(&mut h.app);
@@ -1457,6 +1458,7 @@ mod tests {
         let mut h = crate::scenario::Harness::new();
         h.app.home.open = false;
         h.app.policy.mandatory = both;
+        h.app.preferences.show_donate_button = true; // CDS fork: the donate button defaults to off
         assert!(h.app.preferences.show_donate_button);
         apply_settings_profile(&mut h.app);
         assert!(!h.app.preferences.show_donate_button, "the user's profile applied");
