@@ -6,8 +6,8 @@
 //! patterns), so every result is plain, editable history; each tool is one undo step.
 
 use serde_json::{Value, json};
-use solidcore_record::{Vec2, Vec3};
 use solidcraft_geom::{MeshGeom, Vec2Geom, Vec3Geom};
+use solidcraft_kernel::api::record::{Vec2, Vec3};
 
 use super::print3d_shapes as shapes;
 use super::{CommandSpec, in_sketch, not_in_sketch};
@@ -287,7 +287,8 @@ fn mesh_body(s: &mut Session, cmd: &str, tris: &[[Vec3; 3]], name: &str) -> Resu
     let file = format!("{name}.stl");
     let bytes = shapes::stl_bytes(tris, name);
     let mf = solidcraft_io::mesh_import_feature(&bytes, &file).map_err(|e| EngineError::Other(format!("{cmd}: {e}")))?;
-    let (id, placed) = super::file::import::add_in_component(s, mf.kind, name, mf.body_names, &[], &[], name, super::file::import::Tree::Flat(None))?;
+    let (id, placed) =
+        super::file::import::add_in_component(s, mf.kind, name, mf.body_names, &[], &[], &[], name, super::file::import::Tree::Flat(None), false)?;
     let mut out = json!({"feature": id, "component": name, "triangles": tris.len()});
     out["occurrence"] = json!(placed.occurrence);
     out["components"] = json!(placed.components);

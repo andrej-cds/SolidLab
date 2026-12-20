@@ -1,6 +1,6 @@
 use serde_json::{Value, json};
-use solidcore_record::Vec3;
 use solidcraft_geom::MeshGeom;
+use solidcraft_kernel::api::record::Vec3;
 
 use crate::Session;
 

@@ -8,8 +8,9 @@ use solidcraft_engine::doc::expr::Kind as ValueKind;
 
 use crate::SolveApp;
 use crate::dialogs::Kind;
+use crate::dialogs::tool_body::ToolBody;
 use crate::selection::{BODIES, EDGES, PLANAR_FACES, SelInput};
-use crate::ui_kit::{choice_row, expr_row, hint_row};
+use crate::tool_form::Field as ToolField;
 
 /// One field of a dialog.
 #[derive(Clone, Debug)]
@@ -151,18 +152,27 @@ pub fn start(_app: &SolveApp, id: &str) -> Option<(Kind, Vec<SelInput>)> {
 }
 
 /// The dialog's rows. Returns whether Enter was pressed in a field.
-pub fn rows(ui: &mut egui::Ui, k: &mut Pr) -> bool {
+pub fn rows(host: &mut impl ToolBody, k: &mut Pr) -> bool {
     let mut enter = false;
     for f in k.fields.iter_mut() {
         match f {
-            Field::Value { label, value, hint, .. } if !hint.is_empty() => enter |= hint_row(ui, label, value, solidcraft_ui_text::tr_label(hint)),
-            Field::Value { label, value, .. } | Field::Text { label, value, .. } => enter |= expr_row(ui, label, value),
-            Field::Choice { key, label, options, pick } => {
-                let shown: Vec<&str> = options.iter().map(|(_, l)| solidcraft_ui_text::tr_label(l)).collect();
-                choice_row(ui, label, &format!("print_{key}"), pick, &shown);
+            Field::Value { key, label, value, hint, .. } => {
+                let id = format!("print_{key}");
+                let hint = if hint.is_empty() { "" } else { solidcraft_ui_text::tr_label(hint) };
+                enter |= host.show([ToolField::expr(&id, solidcraft_ui_text::tr_label(label), value, hint)]);
             }
-            Field::Flag { label, on, .. } => {
-                crate::ui_kit::checkbox(ui, solidcraft_ui_text::tr_label(label), on);
+            Field::Text { key, label, value } => {
+                let id = format!("print_{key}");
+                enter |= host.show([ToolField::expr(&id, solidcraft_ui_text::tr_label(label), value, "")]);
+            }
+            Field::Choice { key, label, options, pick } => {
+                let id = format!("print_{key}");
+                let shown: Vec<&str> = options.iter().map(|(_, l)| solidcraft_ui_text::tr_label(l)).collect();
+                host.show([ToolField::choice(&id, solidcraft_ui_text::tr_label(label), pick, &shown)]);
+            }
+            Field::Flag { key, label, on } => {
+                let id = format!("print_{key}");
+                host.show([ToolField::toggle(&id, solidcraft_ui_text::tr_label(label), on)]);
             }
         }
     }
