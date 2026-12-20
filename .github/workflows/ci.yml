@@ -1096,7 +1096,7 @@ jobs:
         run: if command -v sccache >/dev/null; then sccache --show-stats; else echo "sccache was not set up; built without it"; fi
 
   tests:
-    name: Native Linux tests (${{ matrix.shard }}/3)
+    name: Native Linux tests (${{ matrix.shard }}/4)
     needs: [changes, checks, clippy]
     # `warm`: a push to main whose checks don't run here builds the tests without running them,
     # to write the target/ disk (see WARM_TARGET).
@@ -1109,13 +1109,14 @@ jobs:
     # CDS fork: the free GitHub runner has 4 cores and no persistent compiler cache, so a full
     # build and the slow engine tests need far longer than upstream's 60 minutes on 32 cores.
     timeout-minutes: 340
-    # CDS fork: two shards (`--partition count:N/2`, two test threads each). They test only the packages the
+    # CDS fork: four shards (`--partition count:N/4`, two test threads each; two shards of 2 h were killed
+    # (exit 143, lost runner) again and again on the free runner, shorter jobs finish before that). They test only the packages the
     # fork changes (the interface, theme, icons, app) and the engine's print, material and bill-of-materials
     # tests; the kernel and the rest of the engine are upstream's own, tested there (decided 28.11.2026).
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     env:
       # Pictures (snapshots, screenshots, ui.render, the viewport's offscreen tests) are drawn on
       # the GPU. The runner has none: Mesa's lavapipe (software Vulkan) draws them, and a test that
@@ -1301,7 +1302,7 @@ jobs:
           # workspace's ~100 examples (85 in solidcraft-gpu) only linked binaries nothing runs.
           # Clippy (--all-targets) still checks that every example compiles.
           cargo nextest run "${scope[@]}" "${kinds[@]}" --cargo-profile ci --locked --profile "$profile" --no-tests=pass \
-            --ignore-default-filter -E "($base) & not ($excluded)" --test-threads 2 --partition "count:$SHARD/2" || status=$?
+            --ignore-default-filter -E "($base) & not ($excluded)" --test-threads 2 --partition "count:$SHARD/4" || status=$?
           if [ "$status" -ne 0 ] && [ "$status" -ne 100 ]; then exit "$status"; fi
           # The timings are uploaded from the `ci` profile's place, whichever profile ran.
           if [ "$profile" != ci ] && [ -f "$junit" ]; then
