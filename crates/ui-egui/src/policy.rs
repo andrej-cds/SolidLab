@@ -1398,6 +1398,8 @@ mod tests {
         let path = profile_file(&dir, json!({"show_donate_button": false, "show_discord_button": false}));
         let mut h = crate::scenario::Harness::new();
         h.app.home.open = false;
+        h.app.preferences.show_donate_button = true; // CDS fork: these buttons default to off
+        h.app.preferences.show_discord_button = true;
         assert!(h.app.preferences.show_donate_button && h.app.preferences.show_discord_button);
         h.app.policy = Policy::from_json(&json!({ "SettingsProfile": path }).to_string());
         apply_settings_profile(&mut h.app);
