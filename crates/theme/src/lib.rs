@@ -2355,9 +2355,9 @@ mod tests {
     fn a_fill_deepens_only_as_far_as_its_ink_needs() {
         let dark = super::Tokens::dark();
         let deeper = super::deepened_for(dark.on_accent, dark.accent).expect("Dark's accent deepens for its white ink");
-        assert_ne!(deeper, dark.accent);
+        // CDS fork: Dark's gold accent already reads with its dark ink, so it needs no deepening.
+        assert_eq!(deeper, dark.accent);
         assert!(super::contrast_ratio(dark.on_accent, deeper) >= 4.5);
-        assert!(super::contrast_ratio(dark.on_accent, super::darkened(dark.accent, 0.3)) >= super::contrast_ratio(dark.on_accent, deeper));
         let light = super::Tokens::light();
         assert_eq!(super::deepened_for(light.on_accent, light.form_primary_fill), Some(light.form_primary_fill), "a readable pair keeps its fill");
         let pale = egui::Color32::from_rgb(250, 250, 250);
@@ -2368,7 +2368,8 @@ mod tests {
     fn tab_pills_keep_white_ink_except_on_yellow() {
         let dark = super::Tokens::dark();
         let sketch = super::TabAccent::for_ramp(&dark, super::AccentRamp::Sketch);
-        assert_eq!(sketch.pill(&dark), (egui::Color32::from_rgb(0x11, 0x87, 0x42), dark.on_accent), "Dark's green deepens slightly for white");
+        // CDS fork: the Sketch tab is gold, so its pill keeps the gold fill with dark ink (upstream: green deepened for white).
+        assert_eq!(sketch.pill(&dark), (egui::Color32::from_rgb(0xa8, 0x78, 0x12), dark.on_accent), "Dark's gold keeps its fill for dark ink");
         for (is_dark, t) in [(false, super::Tokens::light()), (true, dark)] {
             for tab in super::AccentRamp::ALL {
                 let accent = super::TabAccent::for_ramp(&t, tab);
