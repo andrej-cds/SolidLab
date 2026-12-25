@@ -788,6 +788,10 @@ jobs:
             rest="${f#*-"$VERSION"-}"
             mv -- "$f" "SolidLab-$VERSION-$rest"
           done
+          # The CLI-only downloads: solidcraft-cli-<version>-... becomes solidlab-cli-<version>-...
+          for f in "solidcraft-cli-$VERSION-"*; do
+            mv -- "$f" "solidlab-cli-${f#solidcraft-cli-}"
+          done
           for f in "SolidLab-$VERSION-"*; do
             case "$f" in
               *.msi | *-portable.zip | *.dmg | *.AppImage | *.deb | *.rpm | *.flatpak | *.snap | *.pkg.tar.zst)
