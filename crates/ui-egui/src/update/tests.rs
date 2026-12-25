@@ -13,6 +13,13 @@ fn versions_compare_as_semver() {
     assert!(is_newer("v0.11.0", "0.11.0-rc.2"));
     // A prerelease is never offered (releases/latest never returns one anyway).
     assert!(!is_newer("v0.12.0-rc.1", "0.11.0"));
+    // CDS fork: a fix between upstream releases is offered, and gives way to the next upstream one.
+    assert!(is_newer("v0.27.2-cds.1", "0.27.1"));
+    assert!(is_newer("v0.27.2-cds.2", "0.27.2-cds.1"));
+    assert!(is_newer("v0.27.2", "0.27.2-cds.1"));
+    assert!(!is_newer("v0.27.2-cds.1", "0.27.2-cds.1"));
+    assert!(!is_newer("v0.27.2-cds.1", "0.27.2"));
+    assert!(!is_newer("v0.27.2-cdsx", "0.27.1"));
     assert!(!is_newer("garbage", "0.9.0"));
     assert!(!is_newer("v0.10.0", "not a version"));
 }
@@ -181,7 +188,7 @@ fn per_user_msi_install_is_told_apart() {
     assert_eq!(kind(Some(r"C:\Users\a b\AppData\Local\Programs\"), Some(here)), InstallKind::WindowsMsiPerUser);
     assert_eq!(kind(Some(here), Some(r"C:\Users\a b\AppData\Local\Programs")), InstallKind::WindowsMsi);
     assert_eq!(kind(None, None), InstallKind::WindowsPortable);
-    assert_eq!(asset_name(&InstallKind::WindowsMsiPerUser, "x86_64", "0.51.0").as_deref(), Some("solidcraft-windows-x64.msi"));
+    assert_eq!(asset_name(&InstallKind::WindowsMsiPerUser, "x86_64", "0.51.0").as_deref(), Some("SolidLab-windows-x64.msi"));
 }
 
 /// The assets of v0.10.0, as published.
@@ -219,6 +226,37 @@ fn release() -> Release {
         "html_url": "https://github.com/bherbruck/solidcraft/releases/tag/v0.10.0", "draft": false, "prerelease": false, "assets": assets,
     });
     Release::parse(body.to_string().as_bytes()).unwrap()
+}
+
+/// Releases of the SolidLab fork name the Windows and macOS files `SolidLab-…`; the earlier
+/// `solidcraft-…` names still work for releases made before.
+#[test]
+fn solidlab_named_files_are_found() {
+    let names = [
+        "SolidLab-0.67.1-windows-x64.msi",
+        "SolidLab-windows-x64.msi",
+        "SolidLab-windows-x64-portable.zip",
+        "SolidLab-0.67.1-windows-x64.exe",
+        "SolidLab-macos-universal.dmg",
+    ];
+    let assets: Vec<Value> = names
+        .iter()
+        .map(|n| json!({"name": n, "size": 10, "browser_download_url": format!("https://github.com/andrej-cds/SolidLab/releases/download/v0.67.1/{n}")}))
+        .collect();
+    let body = json!({
+        "tag_name": "v0.67.1", "name": "SolidLab v0.67.1", "body": "", "draft": false, "prerelease": false,
+        "html_url": "https://github.com/andrej-cds/SolidLab/releases/tag/v0.67.1", "assets": assets,
+    });
+    let mut r = Release::parse(body.to_string().as_bytes()).unwrap();
+    assert_eq!(r.assets.len(), names.len());
+    let name = |r: &Release, k: InstallKind, arch: &str| r.asset_for(&k, arch).map(|a| a.name.clone());
+    assert_eq!(name(&r, InstallKind::WindowsMsi, "x86_64").as_deref(), Some("SolidLab-windows-x64.msi"));
+    assert_eq!(name(&r, InstallKind::WindowsPortable, "x86_64").as_deref(), Some("SolidLab-windows-x64-portable.zip"));
+    assert_eq!(name(&r, InstallKind::WindowsExe, "x86_64").as_deref(), Some("SolidLab-windows-x64-portable.zip"));
+    assert_eq!(name(&r, InstallKind::MacApp("/A.app".into()), "aarch64").as_deref(), Some("SolidLab-macos-universal.dmg"));
+    assert_eq!(name(&r, InstallKind::MacApp("/A.app".into()), "x86_64").as_deref(), Some("SolidLab-macos-universal.dmg"));
+    r.assets.retain(|a| !a.name.ends_with("-portable.zip"));
+    assert_eq!(name(&r, InstallKind::WindowsExe, "x86_64").as_deref(), Some("SolidLab-0.67.1-windows-x64.exe"));
 }
 
 #[test]
@@ -569,6 +607,7 @@ fn a_setting_under_policy_shows_the_organizations_value_and_cannot_be_changed() 
         h.app.home.open = false;
         h.app.preferences.language = "en".into();
         h.app.preferences.check_updates = !on;
+        h.app.preferences.update_popup = false; // CDS: the Update window must not open over Preferences
         h.app.updater.feed = Some(feed);
         h.app.policy = update_policy(on);
         let reply = h.call("ui.prefs", json!({"open":"General"}));
@@ -630,7 +669,7 @@ fn help_menu_checks_with_automatic_checks_off_and_offers_installation() {
     assert!(h.app.updater.open);
     assert!(h.app.preferences.update.skipped.is_empty());
     assert_eq!(h.app.preferences.update.remind_after, 0.0);
-    assert!(h.widget(&format!("SolidCraft {version} is available")).is_some());
+    assert!(h.widget(&format!("SolidLab {version} is available")).is_some());
     assert!(h.widget("Download and verify").is_some(), "the macOS download is offered immediately");
     assert!(h.app.updater.job.is_none());
 }
@@ -662,7 +701,7 @@ fn help_check_shows_progress_and_up_to_date_then_closes() {
     tx.send(Ok(release)).unwrap();
     h.frames(2);
     assert_eq!(h.app.updater.status, Status::UpToDate);
-    assert!(h.widget("SolidCraft is up to date.").is_some());
+    assert!(h.widget("SolidLab is up to date.").is_some());
     assert!(h.widget("Download in web browser").is_none() && h.widget("Update now").is_none());
     let [x, y] = h.widget("Close").unwrap();
     h.call("ui.click", json!({"x": x, "y": y}));
@@ -670,7 +709,7 @@ fn help_check_shows_progress_and_up_to_date_then_closes() {
     // Reopening during the cooldown still shows the result, without another request.
     h.app.updater.last_manual = unix_now();
     h.call("ui.help", json!({"item": "updates"}));
-    assert!(h.widget("SolidCraft is up to date.").is_some());
+    assert!(h.widget("SolidLab is up to date.").is_some());
     assert!(h.app.updater.rx.is_none());
 }
 
@@ -683,7 +722,7 @@ fn help_check_reports_network_errors_and_rate_limits_in_the_window() {
         h.frames(2);
         assert_eq!(h.app.updater.status, Status::Failed(error.to_string()));
         assert!(h.widget(&format!("Couldn't check: {error}")).is_some());
-        assert!(h.widget("SolidCraft is up to date.").is_none());
+        assert!(h.widget("SolidLab is up to date.").is_none());
         if matches!(error, FetchError::RateLimited { .. }) {
             h.call("ui.help", json!({"item": "updates"}));
             assert!(h.app.updater.rx.is_none(), "the server's rate limit is honoured");
@@ -700,16 +739,16 @@ fn help_check_result_follows_the_selected_language() {
     let release = Release::parse(json!({"tag_name": current_version(), "assets": []}).to_string().as_bytes()).unwrap();
     tx.send(Ok(release)).unwrap();
     h.frames(2);
-    assert!(h.widget("SolidCraft ist aktuell.").is_some());
+    assert!(h.widget("SolidLab ist aktuell.").is_some());
     for (language, title, message) in [
-        ("fr", "Rechercher des mises à jour", "SolidCraft est à jour."),
-        ("ja", "アップデートを確認", "SolidCraft は最新です。"),
-        ("zh-TW", "檢查更新", "SolidCraft 已是最新版本。"),
+        ("fr", "Rechercher des mises à jour", "SolidLab est à jour."),
+        ("ja", "アップデートを確認", "SolidLab は最新です。"),
+        ("zh-TW", "檢查更新", "SolidLab 已是最新版本。"),
     ] {
         h.call("ui.prefs", json!({"language": language}));
         assert!(h.widget(title).is_some(), "the window title follows {language}");
         assert!(h.widget(message).is_some(), "the result follows {language}");
-        assert!(h.widget("SolidCraft is up to date.").is_none());
+        assert!(h.widget("SolidLab is up to date.").is_none());
     }
 }
 
@@ -719,7 +758,7 @@ fn help_check_explains_when_checks_are_unavailable() {
     h.app.updater.off = true;
     h.call("ui.help", json!({"item": "updates"}));
     assert!(h.widget("Update checks are not available for this installation.").is_some());
-    assert!(h.widget("SolidCraft is up to date.").is_none());
+    assert!(h.widget("SolidLab is up to date.").is_none());
     assert!(h.app.updater.rx.is_none());
 }
 
@@ -821,6 +860,8 @@ fn the_title_bar_offers_the_new_version_and_opens_the_update_window() {
     let mut h = crate::scenario::Harness::new();
     let report = crate::scenario::rect_of("titlebar:report").unwrap();
     assert!(crate::scenario::rect_of("titlebar:update").is_none(), "nothing offered before a check");
+    // The quiet way: the window doesn't open by itself.
+    h.app.preferences.update_popup = false;
     h.app.updater.feed = Some(feed);
     h.frame();
     wait_for_check(&mut h);
@@ -920,7 +961,7 @@ fn russian_update_actions_fit_when_the_window_is_narrow() {
         let screen = h.ctx.content_rect();
         assert!(screen.contains_rect(footer) && window.contains_rect(footer), "{width}: footer {footer:?} is visible in {window:?}");
         for (key, label) in
-            [("dialog:ok", "Установить (закроет SolidCraft)"), ("dialog:apply", "Пропустить эту версию"), ("dialog:cancel", "Напомнить позже")]
+            [("dialog:ok", "Установить (закроет SolidLab)"), ("dialog:apply", "Пропустить эту версию"), ("dialog:cancel", "Напомнить позже")]
         {
             let target = crate::scenario::rect_of(key).unwrap();
             assert!(footer.contains_rect(target), "{width}: {label} target {target:?} in {footer:?}");
@@ -959,6 +1000,35 @@ fn release_note_pr_numbers_are_painted_once_and_keep_their_link() {
     let [x, y] = h.widget("#16906").expect("the visible PR number is a native link");
     h.call("ui.click", json!({"x":x,"y":y}));
     assert_eq!(h.take_opened(), [target]);
+}
+
+#[test]
+fn a_start_that_finds_an_update_opens_the_window_once_unless_turned_off() {
+    let dir = scratch();
+    let (feed, _) = next_release_feed(&dir.0);
+    let mut h = crate::scenario::Harness::new();
+    assert!(h.app.preferences.update_popup, "on by default");
+    h.app.updater.feed = Some(feed.clone());
+    h.frame();
+    wait_for_check(&mut h);
+    h.frames(2);
+    assert!(h.app.updater.open, "the first check after a start opens the Update window");
+    // Closed, it stays closed: later automatic checks only keep the pill.
+    h.app.updater.open = false;
+    h.app.preferences.update.next_check = 0.0;
+    h.frame();
+    wait_for_check(&mut h);
+    h.frames(2);
+    assert!(!h.app.updater.open, "only once per start");
+
+    let mut quiet = crate::scenario::Harness::new();
+    quiet.app.preferences.update_popup = false;
+    quiet.app.updater.feed = Some(feed);
+    quiet.frame();
+    wait_for_check(&mut quiet);
+    quiet.frames(2);
+    assert!(!quiet.app.updater.open, "turned off: only the pill in the title bar");
+    assert!(super::offered(&quiet.app).is_some());
 }
 
 #[test]
@@ -1008,6 +1078,8 @@ fn the_update_chip_matches_the_link_chips_in_both_layouts() {
     let (feed, _) = next_release_feed(&dir.0);
     let mut h = crate::scenario::Harness::new();
     h.app.updater.feed = Some(feed);
+    h.app.preferences.show_donate_button = true; // CDS: both are off by default
+    h.app.preferences.show_discord_button = true;
     h.frame();
     wait_for_check(&mut h);
     let mut seen = Vec::new();
@@ -1160,7 +1232,7 @@ fn releases_under_either_owner_are_accepted() {
         )
         .unwrap()
     };
-    for owner in ["bherbruck/solidcraft", "tangency-labs/solidcraft"] {
+    for owner in ["andrej-cds/SolidLab", "andrej-cds/CDS-SolidCraft", "bherbruck/solidcraft", "tangency-labs/solidcraft"] {
         let r = parse(owner);
         assert_eq!(r.page, format!("https://github.com/{owner}/releases/tag/v1.0.0"));
         assert_eq!(r.assets.len(), 1, "{owner}");
@@ -1180,12 +1252,12 @@ fn releases_under_either_owner_are_accepted() {
 fn the_version_links_to_its_release_notes() {
     // A release build opens the page of its own release; stable, candidate and nightly tags all exist.
     for v in ["0.17.0", "0.21.0-rc.2", "0.20.0-nightly.20261023.69.1"] {
-        assert_eq!(release_notes_url(v, true), format!("https://github.com/tangency-labs/solidcraft/releases/tag/v{v}"));
+        assert_eq!(release_notes_url(v, true), format!("https://github.com/andrej-cds/SolidLab/releases/tag/v{v}"));
     }
     // A development build has no release of its own: the release history, which is what the issue asks for.
-    assert_eq!(release_notes_url("0.17.0", false), "https://github.com/tangency-labs/solidcraft/releases");
+    assert_eq!(release_notes_url("0.17.0", false), "https://github.com/andrej-cds/SolidLab/releases");
     // Anything that is not a version never ends up in a URL.
-    assert_eq!(release_notes_url("0.1/../../x", true), "https://github.com/tangency-labs/solidcraft/releases");
+    assert_eq!(release_notes_url("0.1/../../x", true), "https://github.com/andrej-cds/SolidLab/releases");
 }
 
 #[test]
@@ -1407,7 +1479,7 @@ fn open_update_window(managed: Option<&str>) -> (crate::scenario::Harness, Scrat
 fn a_managed_install_points_to_its_manager_instead_of_updating_itself() {
     let (mut h, _dir) = open_update_window(Some("ArtCraft Launcher"));
     assert_eq!(install_method(&mut h.app), None, "no AppImage self-replace");
-    assert!(h.widget("Update available: update SolidCraft in ArtCraft Launcher").is_some());
+    assert!(h.widget("Update available: update SolidLab in ArtCraft Launcher").is_some());
     for gone in ["Update now", "Download in web browser", "Open release page"] {
         assert!(h.widget(gone).is_none(), "{gone} is not offered");
     }
@@ -1425,7 +1497,7 @@ fn an_unmanaged_install_updates_itself_as_before() {
     // Next to the one-click update, the other button only opens the file's link in the web browser,
     // and its label says so (#22585).
     assert!(h.widget("Download in web browser").is_some());
-    assert!(h.widget("Update available: update SolidCraft in ArtCraft Launcher").is_none());
+    assert!(h.widget("Update available: update SolidLab in ArtCraft Launcher").is_none());
 }
 
 #[test]
@@ -1600,7 +1672,7 @@ fn verified_macos_update_waits_for_quit_and_retries_after_cancel() {
     h.frames(3);
     assert!(h.widget("Quit and update").is_some(), "a separate, deliberate quit action is offered");
     assert!(h.widget("1. Choose Quit and update, then save any unsaved designs when prompted.").is_some());
-    assert!(h.widget("2. In Finder, drag SolidCraft to Applications, replacing the previous version.").is_some());
+    assert!(h.widget("2. In Finder, drag SolidLab to Applications, replacing the previous version.").is_some());
 
     let button = h.widget("Quit and update").unwrap();
     h.call("ui.click", json!({"x":button[0],"y":button[1]}));

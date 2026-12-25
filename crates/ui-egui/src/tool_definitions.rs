@@ -199,6 +199,7 @@ pub(super) fn fields(d: &mut Dialog) -> Option<Vec<Field<'_>>> {
         | Kind::Pulley { .. }
         | Kind::Gear(_)
         | Kind::Generator(_)
+        | Kind::Print(_)
         | Kind::Note(_)
         | Kind::ModelGdt(_)
         | Kind::Text { .. }

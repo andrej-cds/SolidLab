@@ -59,7 +59,7 @@ pub(crate) fn diagnostics_for_session(
     let renderer = if has_gpu { "GPU" } else { "CPU" };
     let count = |n: usize, one: &str, many: &str| format!("{n} {}", if n == 1 { one } else { many });
     format!(
-        "SolidCraft {VERSION} ({}, built {})\nOS: {} {}\nRenderer: {renderer}{}\n{}\nWindow: {}\nDesign: {} ({}, {}){}",
+        "SolidLab {VERSION} ({}, built {})\nOS: {} {}\nRenderer: {renderer}{}\n{}\nWindow: {}\nDesign: {} ({}, {}){}",
         commit(),
         build_date(),
         std::env::consts::OS,
@@ -334,15 +334,64 @@ fn about(app: &mut SolveApp, ctx: &egui::Context) {
     if !app.help.about {
         return;
     }
+    let mut close_gold = false;
+    thread_local! {
+        static ABOUT_ICON: std::cell::RefCell<Option<egui::TextureHandle>> = const { std::cell::RefCell::new(None) };
+    }
+    let icon = ABOUT_ICON.with(|cell| {
+        let mut cell = cell.borrow_mut();
+        if cell.is_none() {
+            let rgba = solidcraft_viewport::app_icon::rgba(128).ok()?;
+            *cell = Some(ctx.load_texture("sc_about_icon", egui::ColorImage::from_rgba_unmultiplied([128, 128], &rgba), Default::default()));
+        }
+        cell.clone()
+    });
     let (closed, action) = ui_kit::Window::new(egui::Id::unique("sc_about"), "help", solidcraft_ui_text::tr_label("About SolidCraft"))
         .cards(2.0)
         .actions("", "ui.close", None)
         .show(ctx, true, |ui| {
-            ui_kit::text(ui, &tr!("help.build", version = VERSION, commit = commit(), date = build_date()), ui_kit::Text::Report("version", false));
+            ui.horizontal(|ui| {
+                if let Some(tex) = &icon {
+                    ui.image((tex.id(), egui::vec2(96.0, 96.0)));
+                }
+                ui.vertical(|ui| {
+                    ui.label(egui::RichText::new("SolidLab").size(26.0).strong().color(crate::brand::CDS_GOLD));
+                    ui_kit::text(
+                        ui,
+                        &tr!("help.build", version = VERSION, commit = commit(), date = build_date()),
+                        ui_kit::Text::Report("version", false),
+                    );
+                    ui_kit::text(
+                        ui,
+                        solidcraft_ui_text::tr_label("Open-source parametric 3D CAD in Rust. Licensed MIT OR Apache-2.0."),
+                        ui_kit::Text::Note("description"),
+                    );
+                });
+            });
+            egui::Grid::new("sc_about_author").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
+                for (label, value) in [
+                    ("Author", "Andrej Češarek s.p."),
+                    ("Company", "Cassette Deck Service (CDS)"),
+                    ("Place", "Ljubljana, Slovenija"),
+                    ("Website", "www.cassettedeck-service.com"),
+                    ("YouTube", "youtube.com/CassetteDeckService"),
+                ] {
+                    ui.label(egui::RichText::new(solidcraft_ui_text::tr_label(label)).strong());
+                    ui.label(value);
+                    ui.end_row();
+                }
+            });
             ui_kit::text(
                 ui,
-                solidcraft_ui_text::tr_label("Open-source parametric 3D CAD in Rust. Licensed MIT OR Apache-2.0."),
-                ui_kit::Text::Note("description"),
+                solidcraft_ui_text::tr_label("© 2026 Andrej Češarek s.p., Cassette Deck Service (CDS). All rights reserved."),
+                ui_kit::Text::Note("copyright"),
+            );
+            ui_kit::text(
+                ui,
+                solidcraft_ui_text::tr_label(
+                    "Built on the open-source SolidCraft by Tangency Labs (MIT OR Apache-2.0); the original licences and credits are below.",
+                ),
+                ui_kit::Text::Note("based_on"),
             );
             crate::policy::note(app, ui, "about:managed");
             ui.horizontal(|ui| {
@@ -386,8 +435,21 @@ fn about(app: &mut SolveApp, ctx: &egui::Context) {
                     });
                 });
             });
+            ui.add_space(8.0);
+            let label = solidcraft_ui_text::tr_label("Close");
+            let close = ui_kit::button(ui, label, ui_kit::Button::Primary);
+            // CDS fork: the Close button is gold (#C8A96E) with black text, as in the other CDS programs.
+            if ui.is_rect_visible(close.rect) {
+                let radius = solidcraft_theme::Tokens::get().control_radius;
+                let font = egui::TextStyle::Button.resolve(ui.style());
+                ui.painter().rect_filled(close.rect, radius, crate::brand::CDS_GOLD_BUTTON);
+                ui.painter().text(close.rect.center(), egui::Align2::CENTER_CENTER, label, font, egui::Color32::BLACK);
+            }
+            if close.clicked() {
+                close_gold = true;
+            }
         });
-    if closed || action == ui_kit::Action::Cancel {
+    if close_gold || closed || action == ui_kit::Action::Cancel {
         app.help.about = false;
     }
 }

@@ -65,6 +65,7 @@ static PORTUGUESE_PT: Catalog =
     Catalog::numbered("pt-PT", "Português (Portugal)", json!("pt-PT"), include_bytes!(concat!(env!("OUT_DIR"), "/locales/pt-PT.tbl.z")));
 static ROMANIAN: Catalog = Catalog::numbered("ro", "Română", json!("ro"), include_bytes!(concat!(env!("OUT_DIR"), "/locales/ro.tbl.z")));
 static RUSSIAN: Catalog = Catalog::numbered("ru", "Русский", json!("ru"), include_bytes!(concat!(env!("OUT_DIR"), "/locales/ru.tbl.z")));
+static SLOVENIAN: Catalog = Catalog::numbered("sl", "Slovenščina", json!("sl"), include_bytes!(concat!(env!("OUT_DIR"), "/locales/sl.tbl.z")));
 static SERBIAN: Catalog = Catalog::numbered("sr", "Српски", json!("sr"), include_bytes!(concat!(env!("OUT_DIR"), "/locales/sr.tbl.z")));
 /// Serbian in Latin script: the Cyrillic catalog transliterated at build time (`build.rs`).
 static SERBIAN_LATIN: Catalog =
@@ -113,6 +114,7 @@ pub const LOCALES: &[&Catalog] = &[
     &PORTUGUESE_PT,
     &ROMANIAN,
     &RUSSIAN,
+    &SLOVENIAN,
     &SERBIAN,
     &SERBIAN_LATIN,
     &SWEDISH,
@@ -1246,7 +1248,7 @@ mod tests {
             "Model cache not saved: feature Fillet {1} has an error; opening this design will rebuild its model.",
             "Model cache saved partially: feature Fillet {1} has an error and was left out of the cache; opening this design will re-evaluate only that feature.",
             "Model cache saved partially: 3 features with errors (including Fillet {1}) were left out of the cache; opening this design will re-evaluate only those features.",
-            "Saved, but the design is 12 MB, over the 10 MB \"Largest file to open\" limit: Raise the limit in Preferences > General > Largest file to open, or start SolidCraft with --max-file-size (for example --max-file-size 2GB).",
+            "Saved, but the design is 12 MB, over the 10 MB \"Largest file to open\" limit: Raise the limit in Preferences > General > Largest file to open, or start SolidLab with --max-file-size (for example --max-file-size 2GB).",
             "Design saved. Reopening it requires a higher file-size limit for its unpacked contents. The web app can't open larger files; the desktop app can raise the limit.",
         ];
         for message in messages {

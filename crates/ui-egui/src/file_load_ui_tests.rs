@@ -1360,7 +1360,7 @@ fn a_newer_design_opens_with_a_notice_and_no_dialog() {
     app.open_path(&path.to_string_lossy());
 
     let (text, _, error) = app.status.clone().unwrap();
-    assert_eq!(text, format!("Saved by a newer SolidCraft (format {newer}, this version reads up to {reads}). If something's missing, update."));
+    assert_eq!(text, format!("Saved by a newer SolidLab (format {newer}, this version reads up to {reads}). If something's missing, update."));
     assert!(!error);
     assert!(app.dialog.is_none());
     assert!(app.messages.iter().any(|m| m.text.contains("Lattice1") && m.text.contains("Saving keeps it")));
@@ -1406,7 +1406,7 @@ fn newer_drawing_notices_put_the_name_in_the_translated_sentence() {
         assert!(!error && text.starts_with("Die Zeichnung „Plate {format}“") && text.contains(&expected), "{text}");
         assert!(app.messages.iter().any(|message| {
             !message.error
-                && message.text.starts_with("SolidCraft konnte")
+                && message.text.starts_with("SolidLab konnte")
                 && message.text.contains("future_ink_type")
                 && message.text.contains("in der Zeichnung „Plate {format}“")
         }));

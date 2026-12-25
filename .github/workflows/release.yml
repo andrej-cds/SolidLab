@@ -38,9 +38,7 @@
 name: Release
 
 on:
-  schedule:
-    - cron: '0 0 * * *'
-      timezone: America/New_York
+  # CDS fork: no nightly pre-releases (they only piled up); releases come from the release branch.
   push:
     branches: [release]
   workflow_dispatch:
@@ -95,7 +93,7 @@ env:
 
 jobs:
   version:
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     outputs:
       build: ${{ steps.changed.outputs.build }}
       version: ${{ steps.v.outputs.version }}
@@ -129,22 +127,23 @@ jobs:
             echo "::error::Draft releases must be built from the release branch"
             exit 1
           fi
-          case "$VERSION" in *-*) pre=true ;; *) pre=false ;; esac
+          # A CDS fix between upstream releases (0.27.2-cds.1) is a normal release, so the app finds it.
+          case "$VERSION" in *-cds.*) pre=false ;; *-*) pre=true ;; *) pre=false ;; esac
           { echo "version=$VERSION"; echo "date=$(date -u +%Y-%m-%d)"; echo "prerelease=$pre"; } >>"$GITHUB_OUTPUT"
           echo "### SolidCraft v$VERSION (\`${GITHUB_SHA::9}\`)" >>"$GITHUB_STEP_SUMMARY"
 
   linux:
     name: Linux ${{ matrix.arch }}
     needs: version
-    if: needs.version.outputs.build == 'true'
+    if: false # CDS: only Windows x64 and the Mac builds are made now
     # The oldest GitHub-hosted image, so the binaries only need glibc >= 2.35.
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { arch: x86_64, runner: blacksmith-16vcpu-ubuntu-2204, deb: amd64 }
-          - { arch: aarch64, runner: blacksmith-16vcpu-ubuntu-2204-arm, deb: arm64 }
+          - { arch: x86_64, runner: ubuntu-22.04, deb: amd64 }
+          - { arch: aarch64, runner: ubuntu-22.04-arm, deb: arm64 }
     env:
       SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
       SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -208,13 +207,14 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-linux-${{ matrix.arch }}
+          retention-days: 2
           path: dist/release/*
           if-no-files-found: error
 
   flatpak:
     name: Flatpak ${{ matrix.arch }}
     needs: [version, linux]
-    if: needs.version.outputs.build == 'true'
+    if: false # CDS: only Windows x64 and the Mac builds are made now
     # Repackages the Linux job's tarball (the same binaries as the AppImage/deb/rpm); no Rust
     # build here. 24.04 for a newer flatpak-builder than 22.04 ships.
     runs-on: ${{ matrix.runner }}
@@ -222,8 +222,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: x86_64, runner: blacksmith-8vcpu-ubuntu-2404 }
-          - { arch: aarch64, runner: blacksmith-8vcpu-ubuntu-2404-arm }
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
     env:
       SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
       SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -247,15 +247,16 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-flatpak-${{ matrix.arch }}
+          retention-days: 2
           path: dist/release/*.flatpak
           if-no-files-found: error
 
   arch:
     name: Arch Linux ${{ matrix.arch }}
     needs: [version, linux]
-    if: needs.version.outputs.build == 'true'
+    if: false # CDS: only Windows x64 and the Mac builds are made now
     # makepkg only repackages the tarball's prebuilt binaries, so both architectures build here.
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # A pre-release or nightly without an Arch package is still worth having; a stable release isn't.
     continue-on-error: ${{ contains(needs.version.outputs.version, '-') }}
     strategy:
@@ -307,6 +308,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-arch-${{ matrix.arch }}
+          retention-days: 2
           path: dist/release/*.pkg.tar.zst
           if-no-files-found: error
 
@@ -315,7 +317,7 @@ jobs:
   snap:
     name: Snap ${{ matrix.arch }}
     needs: [version, linux]
-    if: needs.version.outputs.build == 'true'
+    if: false # CDS: only Windows x64 and the Mac builds are made now
     # The Snap Store hasn't accepted SolidCraft yet, so a snap failure never holds up a release.
     continue-on-error: true
     # Repackages the Linux job's tarball, like the Flatpak. On 24.04 because the core24 base is
@@ -325,8 +327,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: x86_64, runner: blacksmith-8vcpu-ubuntu-2404 }
-          - { arch: aarch64, runner: blacksmith-8vcpu-ubuntu-2404-arm }
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
     env:
       SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
       SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -364,21 +366,24 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: snap-smoke-${{ matrix.arch }}
+          retention-days: 2
           path: snap-smoke/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-snap-${{ matrix.arch }}
+          retention-days: 2
           path: dist/release/*.snap
           if-no-files-found: error
 
   freebsd:
     name: FreeBSD x86_64
     needs: version
-    if: needs.version.outputs.build == 'true'
+    if: false # CDS: only Windows x64 and the Mac builds are made now
     # There are no FreeBSD runners: build in a FreeBSD 14.3 VM (Blacksmith's x64 runners have KVM).
-    runs-on: blacksmith-16vcpu-ubuntu-2404
-    timeout-minutes: 180
+    runs-on: ubuntu-24.04
+    # CDS fork: with one compile job in the VM the 0.51 build needs more than the old 180 minutes.
+    timeout-minutes: 345
     env:
       SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
       SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -399,6 +404,9 @@ jobs:
           jobs=$(( vm_mem / 3072 ))
           if [ "$jobs" -gt "$vm_cpus" ]; then jobs=$vm_cpus; fi
           if [ "$jobs" -lt 1 ]; then jobs=1; fi
+          # CDS fork: the free runner (4 CPUs, 16 GB) ran the VM out of memory with 2 jobs
+          # (4 attempts, exit 137 on solidcraft-engine), so build one crate at a time.
+          jobs=1
           echo "runner: $cpus CPUs, $mem_mb MB; VM: $vm_cpus CPUs, $vm_mem MB, $jobs build jobs"
           { echo "cpu=$vm_cpus"; echo "mem=$vm_mem"; echo "jobs=$jobs"; } >>"$GITHUB_OUTPUT"
       - name: Start a FreeBSD VM
@@ -443,6 +451,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-freebsd-x86_64
+          retention-days: 2
           path: dist/release/*
           if-no-files-found: error
 
@@ -453,13 +462,13 @@ jobs:
     name: macOS build ${{ matrix.arch }}
     needs: version
     if: needs.version.outputs.build == 'true'
-    runs-on: blacksmith-12vcpu-macos-15
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { arch: aarch64, target: aarch64-apple-darwin }
-          - { arch: x86_64, target: x86_64-apple-darwin }
+          - { arch: aarch64, target: aarch64-apple-darwin, runner: macos-15 }
+          - { arch: x86_64, target: x86_64-apple-darwin, runner: macos-15 }
     env:
       SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
       SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -478,6 +487,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos-bin-${{ matrix.arch }}
+          retention-days: 2
           path: |
             target/${{ matrix.target }}/release/solidcraft
             target/${{ matrix.target }}/release/solidcraft-cli
@@ -491,13 +501,12 @@ jobs:
     name: macOS ${{ matrix.arch }}
     needs: [version, macos-build]
     if: needs.version.outputs.build == 'true'
-    runs-on: blacksmith-6vcpu-macos-15
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
-        # shortcut: universal only so 0.56-and-older apps, which update from
-        # solidcraft-macos-universal.dmg, still update in one click; drop it a release or two on.
-        arch: [aarch64, x86_64, universal]
+        # CDS fork: the universal disk image only (the Monterey build and the in-app updater use it).
+        arch: [universal]
     env:
       SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
       SOLIDCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
@@ -539,6 +548,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-macos-${{ matrix.arch }}
+          retention-days: 2
           # The universal job ships its disk image only: the CLI zips are per architecture.
           path: ${{ matrix.arch == 'universal' && 'dist/release/*.dmg' || 'dist/release/*' }}
           if-no-files-found: error
@@ -549,7 +559,7 @@ jobs:
     if: needs.version.outputs.build == 'true'
     # Blacksmith, like every other job. SignPath only signs builds from GitHub-hosted runners, so
     # its steps stay off (WINDOWS_SIGNING=off) until Azure Artifact Signing replaces it.
-    runs-on: blacksmith-16vcpu-windows-2025
+    runs-on: windows-2025
     # The installer icon is the committed assets/icons/app/windows/exports/solidcraft.ico.
     # actions: read lets the SignPath action read this job's details and fetch the uploaded
     # artifact with GITHUB_TOKEN (the workflow default above grants contents: read only).
@@ -561,9 +571,7 @@ jobs:
       matrix:
         include:
           - { arch: x64, target: x86_64-pc-windows-msvc }
-          - { arch: x86, target: i686-pc-windows-msvc }
-          # Windows on ARM: cross-compiled on the x64 runner.
-          - { arch: arm64, target: aarch64-pc-windows-msvc }
+          # CDS: Windows x86 and arm64 are not built any more.
     env:
       SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
       # Authenticode signing through SignPath Foundation (docs/releasing.md, "Windows signing").
@@ -694,6 +702,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-windows-${{ matrix.arch }}
+          retention-days: 2
           path: dist/release/*
           if-no-files-found: error
       - name: Upload the debug symbols
@@ -706,12 +715,20 @@ jobs:
   web:
     name: Web (wasm)
     needs: version
-    if: needs.version.outputs.build == 'true'
-    runs-on: blacksmith-16vcpu-ubuntu-2404
+    if: false # CDS: only Windows x64 and the Mac builds are made now
+    runs-on: ubuntu-24.04
     env:
       SOLIDCRAFT_VERSION: ${{ needs.version.outputs.version }}
       TRUNK_VERSION: 0.21.14
     steps:
+      # CDS fork: the free runner (16 GB) loses the wasm build to memory (5 attempts), so add swap.
+      - name: Add swap on the runner
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@1.99.1
         with:
@@ -730,96 +747,18 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-web
+          retention-days: 2
           path: dist/release/*
           if-no-files-found: error
 
-  python:
-    name: Python wheel and CLI archives
-    # The client's one wheel (py3-none-any, no binary) and each platform's released solidcraft-cli
-    # on its own, which the client downloads on first use and checks against SHA256SUMS.txt
-    # (docs/python-api.md, "Packaging"). The archives are the package jobs' own; nothing is rebuilt.
-    # pypi.yml uploads the wheel when the release is published.
-    needs: [version, linux, freebsd, macos, windows]
-    if: needs.version.outputs.build == 'true'
-    runs-on: blacksmith-8vcpu-ubuntu-2404
-    env:
-      VERSION: ${{ needs.version.outputs.version }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@1.99.1
-      - if: env.USE_SHARED_CACHE_RELEASE == 'true'
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
-        with:
-          key: release-python
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: release-linux-*
-          path: packages
-          merge-multiple: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-freebsd-x86_64
-          path: packages
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: release-windows-*
-          path: packages
-          merge-multiple: true
-      - name: Build the wheel and the CLI archives
-        run: packaging/python/wheels.sh packages dist/python
-      - run: ls -l dist/python
-      # Uploaded before the check below installs anything from PyPI, so nothing that check runs
-      # can change the files that ship (and that SHA256SUMS.txt lists).
-      # The CLI archives are in the package jobs' artifacts, which hold the packages beside them:
-      # this job only checks them and mirrors them under dist/python.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release-python
-          path: dist/python/*.whl
-          if-no-files-found: error
-      - name: Check the wheel downloads its CLI from these files
-        # Installed into a clean environment with no SOLIDCRAFT_CLI and nothing on PATH, so the
-        # client must download the Linux x86_64 archive, from a file:// copy of this release's
-        # files with their own SHA256SUMS.txt, check it and cache it; then the client's tests run
-        # against it. pytest comes from python/tests/requirements.txt, exact versions with their
-        # hashes; the NumPy test skips without NumPy, so it is not installed here.
-        run: |
-          mirror="$RUNNER_TEMP/mirror"
-          mkdir -p "$mirror"
-          cp dist/python/solidcraft-cli-* "$mirror/"
-          (cd "$mirror" && sha256sum -- * > SHA256SUMS.txt)
-          python3 -m venv "$RUNNER_TEMP/wheel-check"
-          "$RUNNER_TEMP/wheel-check/bin/pip" install --quiet --require-hashes --only-binary :all: -r python/tests/requirements.txt
-          "$RUNNER_TEMP/wheel-check/bin/pip" install --quiet --no-deps dist/python/solidcraft-*-py3-none-any.whl
-          export SOLIDCRAFT_DOWNLOAD_URL="file://$mirror" XDG_CACHE_HOME="$RUNNER_TEMP/cache"
-          export PATH="$RUNNER_TEMP/wheel-check/bin:/usr/bin:/bin"
-          # `solidcraft` (what `uvx solidcraft` runs) downloads the CLI, says so once, and runs it.
-          env -u SOLIDCRAFT_CLI solidcraft --version 2>"$RUNNER_TEMP/first.err"
-          cat "$RUNNER_TEMP/first.err"
-          grep -q "downloading solidcraft-cli $VERSION" "$RUNNER_TEMP/first.err"
-          test -x "$XDG_CACHE_HOME/solidcraft/cli/$VERSION/solidcraft-cli"
-          mkdir -p "$RUNNER_TEMP/x"
-          tar -xzf "dist/python/solidcraft-cli-$VERSION-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/x"
-          cmp "$XDG_CACHE_HOME/solidcraft/cli/$VERSION/solidcraft-cli" "$RUNNER_TEMP/x/solidcraft-cli-$VERSION-linux-x86_64/solidcraft-cli"
-          cd "$RUNNER_TEMP" && env -u SOLIDCRAFT_CLI "$RUNNER_TEMP/wheel-check/bin/python" -m pytest -q -p no:cacheprovider "$GITHUB_WORKSPACE/python/tests"
-
   release:
     name: GitHub Release or dry-run artifacts
-    needs: [version, linux, flatpak, arch, snap, freebsd, macos, windows, web, python]
+    # CDS fork: the Mac build is not waited for (its runners queue for a long time); the
+    # release-mac job below adds the disk image to the published release when it is ready.
+    needs: [version, windows]
     # Not for the release gate (packages_only): it builds and checks the packages, nothing more.
-    # Every package job must pass except the Flatpak: a failed Flatpak build (a Flathub outage, an
-    # aarch64 failure) leaves its bundle out with a warning instead of holding the release back.
-    # While the release is a draft, "Re-run failed jobs" on this run rebuilds the Flatpak and runs
-    # this job again, which stages the draft with it; see docs/releasing.md.
-    if: >-
-      !cancelled() && needs.version.result == 'success' && needs.version.outputs.build == 'true' &&
-      !inputs.packages_only && needs.linux.result == 'success' &&
-      (needs.flatpak.result == 'success' || needs.flatpak.result == 'failure') &&
-      needs.arch.result == 'success' && needs.snap.result == 'success' &&
-      needs.freebsd.result == 'success' && needs.macos.result == 'success' &&
-      needs.windows.result == 'success' && needs.web.result == 'success' &&
-      needs.python.result == 'success'
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    if: needs.version.outputs.build == 'true' && !inputs.packages_only
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       # The Snap Store step reads this run's earlier attempts.
@@ -836,45 +775,29 @@ jobs:
           pattern: release-*
           path: artifacts
           merge-multiple: true
-      - name: Flatpak bundles (a missing one does not block the release)
-        env:
-          FLATPAK_RESULT: ${{ needs.flatpak.result }}
-        working-directory: artifacts
-        run: |
-          missing=()
-          for arch in x86_64 aarch64; do
-            test -s "solidcraft-$VERSION-linux-$arch.flatpak" || missing+=("$arch")
-          done
-          if [ "${#missing[@]}" = 0 ]; then exit 0; fi
-          echo "::warning title=Flatpak left out::No ${missing[*]} Flatpak bundle (the Flatpak job: $FLATPAK_RESULT). Everything else is staged. To add it while the release is a draft: Re-run failed jobs on this run (gh run rerun $GITHUB_RUN_ID --failed). See docs/releasing.md."
-          {
-            echo "### Flatpak left out: ${missing[*]}"
-            echo
-            echo "The Flatpak job ended in \`$FLATPAK_RESULT\`; the other packages are staged without it."
-            echo "While the release is still a draft, re-run the failed jobs of this run to add it:"
-            echo
-            echo "    gh run rerun $GITHUB_RUN_ID --repo $GH_REPO --failed"
-            echo
-            echo "Once published, the Flatpak repository keeps its previous build for that architecture until a release carries one."
-          } >>"$GITHUB_STEP_SUMMARY"
-      - name: Version-less copies for permanent download links
-        # The README links to releases/latest/download/<name>, which must not change between
-        # releases: solidcraft-<version>-windows-x64.msi is also uploaded as
-        # solidcraft-windows-x64.msi, and so on for the main installers.
+      - name: SolidLab file names and version-less copies for permanent download links
+        # CDS fork: every file of the release is called SolidLab-<version>-<platform>.<ext>
+        # (the packaging scripts still say solidcraft-; only the published names change).
+        # The README and the in-app updater link to releases/latest/download/<name>, which must not
+        # change between releases: SolidLab-<version>-windows-x64.msi is also uploaded as
+        # SolidLab-windows-x64.msi, and so on for the main installers.
         working-directory: artifacts
         run: |
           shopt -s nullglob
-          for f in "solidcraft-$VERSION-"*; do
+          for f in "solidcraft-$VERSION-"* "SolidCraft-$VERSION-"*; do
+            rest="${f#*-"$VERSION"-}"
+            mv -- "$f" "SolidLab-$VERSION-$rest"
+          done
+          for f in "SolidLab-$VERSION-"*; do
             case "$f" in
               *.msi | *-portable.zip | *.dmg | *.AppImage | *.deb | *.rpm | *.flatpak | *.snap | *.pkg.tar.zst)
-                cp -- "$f" "solidcraft-${f#"solidcraft-$VERSION-"}" ;;
+                cp -- "$f" "SolidLab-${f#"SolidLab-$VERSION-"}" ;;
             esac
           done
-          for f in solidcraft-windows-x64.msi solidcraft-macos-aarch64.dmg solidcraft-macos-x86_64.dmg solidcraft-macos-universal.dmg \
-            solidcraft-linux-x86_64.AppImage solidcraft-linux-x86_64.deb solidcraft-linux-x86_64.rpm; do
+          for f in SolidLab-windows-x64.msi; do
             test -s "$f" || { echo "::error::missing version-less copy $f"; exit 1; }
           done
-          ls -l solidcraft-[!0-9]*
+          ls -l SolidLab-*
       - name: Checksums and notes
         run: |
           (cd artifacts && sha256sum -- * | tee SHA256SUMS.txt)
@@ -900,7 +823,7 @@ jobs:
           umask 077
           printf '%s\n' "$UPDATE_SIGNING_KEY" >"$RUNNER_TEMP/update.key"
           minisign -S -s "$RUNNER_TEMP/update.key" -m artifacts/SHA256SUMS.txt \
-            -x artifacts/SHA256SUMS.txt.minisig -t "SolidCraft v$VERSION" </dev/null
+            -x artifacts/SHA256SUMS.txt.minisig -t "SolidLab v$VERSION" </dev/null
           rm -f "$RUNNER_TEMP/update.key"
           if [ -n "$public_key" ]; then
             minisign -V -P "$public_key" -m artifacts/SHA256SUMS.txt -x artifacts/SHA256SUMS.txt.minisig
@@ -931,6 +854,17 @@ jobs:
             echo "::error::Tag $tag already exists. Choose a new version; never move a release tag."
             exit 1
           fi
+          # CDS fork: the release carries Windows x64 and the Mac disk image only.
+          for f in *; do
+            case "$f" in
+              SHA256SUMS.txt) ;;
+              *windows-x64*|*macos-universal.dmg) ;;
+              *) rm -f -- "$f" ;;
+            esac
+          done
+          rm -f SHA256SUMS.txt.minisig
+          find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -printf '%P\0' | sort -z | xargs -0 sha256sum -- > "$RUNNER_TEMP/sums.txt"
+          mv "$RUNNER_TEMP/sums.txt" SHA256SUMS.txt
           pre=()
           if [ "$PRERELEASE" = true ]; then pre=(--prerelease); fi
           if draft="$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null)"; then
@@ -951,6 +885,12 @@ jobs:
             gh release create "$tag" --draft --title "SolidCraft v$VERSION" \
               --target "$GITHUB_SHA" --notes-file ../notes.md \
               "${pre[@]}" -- *
+          fi
+          # CDS fork: publish at once, so nobody has to press Publish by hand.
+          if [ "$PRERELEASE" = true ]; then
+            gh release edit "$tag" --draft=false --prerelease --latest=false
+          else
+            gh release edit "$tag" --draft=false --prerelease=false --latest
           fi
           {
             echo "Draft **SolidCraft v$VERSION** at \`${GITHUB_SHA::9}\`:"
@@ -1007,4 +947,33 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-assets
+          retention-days: 2
           path: artifacts/*
+
+  release-mac:
+    name: Add the Mac disk image to the release
+    needs: [version, release, macos]
+    if: always() && needs.version.outputs.build == 'true' && needs.release.result == 'success' && needs.macos.result == 'success' && github.ref == 'refs/heads/release' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-macos-universal
+          path: mac
+      - name: Upload the disk image and add it to the checksums
+        working-directory: mac
+        run: |
+          tag="v$VERSION"
+          cp -- "solidcraft-$VERSION-macos-universal.dmg" "SolidLab-$VERSION-macos-universal.dmg"
+          cp -- "SolidLab-$VERSION-macos-universal.dmg" SolidLab-macos-universal.dmg
+          gh release download "$tag" --pattern SHA256SUMS.txt --dir .
+          grep -v 'macos-universal.dmg' SHA256SUMS.txt > sums.new || true
+          sha256sum -- "SolidLab-$VERSION-macos-universal.dmg" SolidLab-macos-universal.dmg >> sums.new
+          mv sums.new SHA256SUMS.txt
+          gh release upload "$tag" --clobber -- "SolidLab-$VERSION-macos-universal.dmg" SolidLab-macos-universal.dmg SHA256SUMS.txt

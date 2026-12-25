@@ -631,17 +631,13 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | assets/locales/sr.json | Tarik Sijercic (tsijercic1) | Original Serbian (ekavian, Cyrillic) translation of SolidCraft's English catalog; no commercial CAD text used | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/finish_edit.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | `assets/locales/pending/sketch-tracking-guides.json` | SolidCraft contributors | Original alignment-guide preference labels and help text | MIT OR Apache-2.0 |
-| assets/locales/pending/point-clouds.json | SolidCraft contributors | Original point-cloud UI strings and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/plane-at-angle-through-axis.json | SolidCraft contributors | Original Plane at Angle through-axis preference messages and translations | MIT OR Apache-2.0 |
 | `assets/locales/pending/viewport-background-gradient.json` | SolidCraft contributors | Original viewport background gradient preference messages and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/feature_group.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/mesh_body.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/timeline_play.svg | SolidCraft contributors | Original history playback icon; canonical grey_cube base and original action cue | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/timeline_stop.svg | SolidCraft contributors | Original history playback icon; canonical grey_cube base and original action cue | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/flat/status_pin.svg | SolidCraft contributors | Original analytic pin icon for persistent viewport results | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/render-wear.json | SolidCraft contributors | Original UI labels and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/equation_curve.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/sketch-recent-snap.json | SolidCraft contributors | Original preference messages for the recent centre and midpoint snap | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/construction_line.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/construction_line_horizontal.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/construction_line_vertical.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
@@ -785,7 +781,6 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | `assets/locales/pending/sketch-offset-instances.json` | SolidCraft contributors | Original offset instance-count label and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/flat/settings_profile.svg | SolidCraft contributors | single-colour application/navigation icon master (64 grid), original analytic head and shoulder geometry for settings profiles | SolidCraft Brand Licence (LICENSE-BRAND) |
 | tests/kernel-cases/import/4561-convert-box-mesh-with-a-zero-area-triangle/box-degenerate.stl | SolidCraft contributors | synthetic ASCII STL written by hand: a box with one zero-area triangle, for the kernel regression case of tangency-labs/solidcraft#4561 | MIT OR Apache-2.0 |
-| assets/locales/pending/theme-blur-ui.json | SolidCraft contributors | Original blur controls, notices and translations | MIT OR Apache-2.0 |
 | crates/ui-egui/tests/fixtures/theme-blur.json | SolidCraft contributors | Original theme for blur option scenarios and manager review | MIT OR Apache-2.0 |
 | assets/locales/ka.json | Davit Matchakhelidze (devius) | Original Georgian translation of SolidCraft's English catalog, written with Claude Code from the meaning of each English string; terminology and doubtful strings decided by a native Georgian speaker; no commercial CAD text used | MIT OR Apache-2.0 |
 | assets/branding/logo/solidcraft-mark.svg | SolidCraft contributors | static SolidCraft mark: the five faces and gradients of assets/icons/app/macos/source/SolidCraft.icon/Assets/03-solid-blue-cutout.svg (the final frame of the former web loading animation), cropped to the mark's bounds; original artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
@@ -799,13 +794,8 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/themes/onyx.json | SolidCraft contributors | original Onyx stone-grey palette, option overlays and semantic icon-role mapping; existing SolidCraft artwork is unchanged | MIT OR Apache-2.0 |
 | docs/book/src/media/ui-tour/window.png | SolidCraft contributors | screenshot of SolidCraft 0.29.0 itself (`solidcraft --sample`, default dark theme, software renderer, 1280x800) with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
 | docs/book/src/media/ui-tour/navigate.mp4 | SolidCraft contributors | original screen recording of the actual SolidCraft 0.29.0 English desktop UI (`--sample`, default dark theme, software renderer) orbiting, panning and zooming, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
-| assets/locales/pending/sketch-tool-hints.json | carlymx | Original sketch tool hints and engine error translations | MIT OR Apache-2.0 |
-| assets/locales/pending/primitive-pick-field-tips.json | SolidCraft contributors | Original primitive pick-field tooltip translations | MIT OR Apache-2.0 |
-| assets/locales/pending/ribbon-panel-hover.json | SolidCraft contributors | Original ribbon panel menu preference labels and translations | MIT OR Apache-2.0 |
 | docs/screenshots/box-insert-designer.gif | Shawn Marx | original recording made with BoxInsertDesigner's own Motion export (its three.js viewer) of its example game `examples/ccg-example` (https://github.com/ShawnMarx/BoxInsertDesigner): a card game box insert whose trays were built by SolidCraft through `solidcraft-cli`; the published card, board and box art in it is pixelated beyond recognition, and no logos or game names are shown (2.5× playback, 800 px wide) | MIT OR Apache-2.0 |
 | docs/screenshots/box-insert-designer.mp4 | Shawn Marx | original recording made with BoxInsertDesigner's own Motion export (its three.js viewer) of its example game `examples/ccg-example` (https://github.com/ShawnMarx/BoxInsertDesigner): a card game box insert whose trays were built by SolidCraft through `solidcraft-cli`; the published card, board and box art in it is pixelated beyond recognition, and no logos or game names are shown (1280×720) | MIT OR Apache-2.0 |
-| assets/locales/pending/agent-http-consent.json | SolidCraft contributors | Original endpoint-specific HTTP consent messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/ground-shadow-placement.json | SolidCraft contributors | Original ground-shadow placement preference messages and translations | MIT OR Apache-2.0 |
 | docs/book/src/media/assemblies/components.mp4 | SolidCraft contributors | original screen recording of the actual SolidCraft 0.29.0 English desktop UI (default dark theme, software renderer) making components from two original hinge-leaf bodies, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
 | docs/book/src/media/assemblies/joint.mp4 | SolidCraft contributors | original screen recording of the actual SolidCraft 0.29.0 English desktop UI (default dark theme, software renderer) creating a revolute joint between two hinge leaves, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
 | docs/book/src/media/assemblies/drag.mp4 | SolidCraft contributors | original screen recording of the actual SolidCraft 0.29.0 English desktop UI (default dark theme, software renderer) dragging a jointed hinge leaf, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
@@ -830,7 +820,6 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | docs/book/src/media/sketching/offset.mp4 | SolidCraft contributors | original screen recording of the actual SolidCraft 0.29.0 English desktop UI (default dark theme, software renderer) offsetting a sketch outline, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
 | docs/book/src/media/sketching/trim.mp4 | SolidCraft contributors | original screen recording of the actual SolidCraft 0.29.0 English desktop UI (default dark theme, software renderer) trimming a notch in a sketch, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py | MIT OR Apache-2.0 |
 | assets/locales/ca.json | carlymx | Catalan translation of the English catalog, contributed upstream | MIT OR Apache-2.0 |
-| assets/locales/pending/sketch-mirror-auto-line.json | SolidCraft contributors | Original Mirror preference label and translations | MIT OR Apache-2.0 |
 | docs/screenshots/7452/demo-01-extrude5-edge-frame.png | SamD98 | screenshot of the actual SolidCraft desktop UI showing the revolve axis pick on the Cat Post Topper repro design (docs/screenshots/7452/revolve-edge-frame.solidcraft), for #7452 | MIT OR Apache-2.0 |
 | docs/screenshots/7452/demo-04-preview-outer-l11.png | SamD98 | screenshot of the actual SolidCraft desktop UI showing the revolve axis pick on the Cat Post Topper repro design (docs/screenshots/7452/revolve-edge-frame.solidcraft), for #7452 | MIT OR Apache-2.0 |
 | docs/screenshots/7452/demo-05-preview-inner-l8.png | SamD98 | screenshot of the actual SolidCraft desktop UI showing the revolve axis pick on the Cat Post Topper repro design (docs/screenshots/7452/revolve-edge-frame.solidcraft), for #7452 | MIT OR Apache-2.0 |
@@ -844,17 +833,13 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | assets/locales/bg.json | Yasen-55 | Original translation | MIT OR Apache-2.0 |
 | crates/sketch/assets/fonts/liberation-sans/LiberationSans-Regular.ttf | Red Hat, Inc. (Liberation Fonts 2.x; digitized data Google) | https://github.com/liberationfonts (Debian fonts-liberation), unmodified; licence text in crates/sketch/assets/fonts/liberation-sans/OFL.txt; used for sketch Text outlines | SIL OFL 1.1 |
 | crates/sketch/assets/fonts/liberation-sans/OFL.txt | Red Hat, Inc.; Liberation Fonts contributors | Unmodified accompanying font licence | SIL OFL 1.1 |
-| assets/locales/pending/drag-to-zoom.json | SolidCraft contributors | Original drag-to-zoom labels and translations | MIT OR Apache-2.0 |
 | `assets/locales/pending/hole-group-folder.json` | SolidCraft contributors | Original Hole grouping preference labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/press-pull-dialog-title.json | SolidCraft contributors | Original Press Pull dialog title translations for SolidCraft's English catalog; no external text used | MIT OR Apache-2.0 |
 | docs/layers/layers.svg | SolidCraft contributors | original diagram of SolidCraft's crate layers for docs/layers.md, written as SVG in solidcore's docs/layers diagram style | MIT OR Apache-2.0 |
-| assets/locales/pending/agent-chat-select-all.json | SolidCraft contributors | Original assistant chat select-all strings and translations | MIT OR Apache-2.0 |
 | docs/book/src/media/ui-tour/window.light.png | SolidCraft contributors | screenshot of SolidCraft 0.29.0 itself (`solidcraft --sample`, light theme, software renderer, 1280x800) with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light | MIT OR Apache-2.0 |
 | docs/book/src/media/sketching/parts.light.png | SolidCraft contributors | screenshot of SolidCraft 0.29.0 itself (light theme, software renderer, 1280x800) showing a fully constrained sketch, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light | MIT OR Apache-2.0 |
 | docs/book/src/media/parameters/dialog.light.png | SolidCraft contributors | screenshot of SolidCraft 0.29.0 itself (light theme, software renderer) showing the Parameters dialog, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light | MIT OR Apache-2.0 |
 | docs/book/src/media/getting-started/start.light.png | SolidCraft contributors | screenshot of SolidCraft 0.29.0 itself (light theme, software renderer, 1280x800) showing the start page with its built-in sample thumbnails, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light | MIT OR Apache-2.0 |
 | docs/book/src/media/files/menu.light.png | SolidCraft contributors | screenshot of SolidCraft 0.29.0 itself (`--sample`, light theme, software renderer) showing the File menu, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light | MIT OR Apache-2.0 |
-| assets/locales/pending/constraint-glyph-size.json | SolidCraft contributors | Original constraint glyph size preference label and help text | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/plane_auto.svg | SolidCraft contributors | original construction icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/end_cap.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/end_cap_inward.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
@@ -865,9 +850,7 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | `assets/locales/pending/names-from-file.json` | SolidCraft contributors | Original label for the names-from-file preference | MIT OR Apache-2.0 |
 | `assets/locales/pending/snap-points.json` | SolidCraft contributors | Original snap point labels and messages | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/constrain.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/dxf-zero-point.json | SolidCraft contributors | Original DXF export zero-point dialog strings and translations | MIT OR Apache-2.0 |
 | crates/doc/src/frame_sizes.rs | SolidCraft contributors | Standard steel section dimensions and areas (facts from published standards: BS 4-1:1993 taper flange channels, BS 4-1:2005 parallel flange channels, BS EN 10056-1 equal angles, BS EN 10210-2 hot-finished SHS, RHS and CHS), typed from the openly published tables at https://www.roymech.org/Useful_Tables/Sections/chan_dim.html and https://www.roymech.org/Useful_Tables/Sections/chanA_dimprop.html (taper flange channels) and https://www.steelforlifebluebook.co.uk (the other families); no CAD product's library used | MIT OR Apache-2.0 |
-| assets/locales/pending/frame-standard-sizes.json | SolidCraft contributors | Original frame standard-size labels and translations | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/bracket.FCStd | SolidCraft contributors | original test part (a padded sketch, a pocketed hole and filleted edges) saved by FreeCAD 26.3 from conda-forge run as an external program (`make_bracket_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/knob.FCStd | SolidCraft contributors | original test part (a revolved sketch, a groove and a chamfer in a placed body) saved by FreeCAD 26.3 from conda-forge run as an external program (`make_knob_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
 | crates/io/src/native_cad/fixtures/plate.FCStd | SolidCraft contributors | original test part (a padded sketch with holes, a mirrored slot, polar and linear patterns, a binder and fillets) saved from FreeCAD 26.3's window (offscreen) from conda-forge run as an external program (`make_plate_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
@@ -890,7 +873,6 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/flat/discord.svg | Discord Inc. | the Discord Symbol (white) from the official Discord brand assets, https://discord.com/branding (https://cdn.discordapp.com/assets/content/a736b95923ddbc155e828651c92471292e40727655d770a06cec89c48ba0b41f.zip, Discord_Symbol_White/Discord-Symbol-White.svg); the path is unaltered apart from re-expression in absolute coordinates on the 64 grid, and it is drawn in white on a Discord-blurple pill; used only to link to SolidCraft's Discord server, as Discord's branding page allows | Discord trademark and brand asset, used under Discord's brand guidelines (https://discord.com/branding); not covered by LICENSE-BRAND, MIT or Apache-2.0 |
 | crates/look/icons/design/svg/flat/kofi.svg | Ko-fi Labs Limited | the Ko-fi symbol (the cup) from the official Ko-fi brand asset kit, https://more.ko-fi.com/brand-assets (https://storage.ko-fi.com/cdn/brandasset/v2/kofi_brandasset.zip, kofi_brandasset/kofi_symbol.svg); the paths and their layering are unaltered apart from re-expression in absolute coordinates on the 64 grid, and the white, dark and orange layers are drawn as one white mark on a coral pill, with the dark and orange layers cut out; used only to link to the SolidCraft Ko-fi page, as Ko-fi's brand assets page invites | Ko-fi trademark and brand asset, used under Ko-fi's brand asset terms (https://more.ko-fi.com/brand-assets); not covered by LICENSE-BRAND, MIT or Apache-2.0 |
 | tests/step-regressions/cylinder_rim_off_its_wall.step | SolidCraft contributors | written entity by entity from formulas (a cylinder whose upper rim lies 0.2 um outside its wall); import regression fixture | MIT OR Apache-2.0 |
-| assets/locales/pending/history-suppress-selected.json | SolidCraft contributors | Original History menu entries for suppressing several selected features | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/airfoil.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/flat/panel_reset_height.svg | SolidCraft contributors | original flat panel menu icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | `assets/locales/pending/pinned-constraints-in-grid.json` | SolidCraft contributors | Original label and note for the pinned-constraints-in-grid preference | MIT OR Apache-2.0 |
@@ -902,7 +884,6 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/flat/document_browser.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/insert_mesh.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/io/tests/fixtures/pcb/treasure_hunt_pth.drl | Kikomali (SolidCraft contributor) | Plated drill file of the contributor's own "Treasure hunt" printed circuit board, exported unchanged as Excellon; Excellon import test fixture | MIT OR Apache-2.0 |
-| assets/locales/pending/extrude-cut-targets.json | SolidCraft contributors | Original Extrude Cut target tooltip and translations | MIT OR Apache-2.0 |
 | crates/io/tests/fixtures/pcb/treasure_hunt_outline.gko | Kikomali (SolidCraft contributor) | Board outline layer of the contributor's own "Treasure hunt" printed circuit board, exported unchanged as Gerber; Gerber import test fixture | MIT OR Apache-2.0 |
 | solidcore/crates/solidcore-ops/tests/data/issue_17595_imported_corner.smb | HuggingAI4Engineering | a 3 mm cube cut by the kernel from the part of CADGenBench task 248 (https://huggingface.co/datasets/HuggingAI4Engineering/cadgenbench-data, revision f76f9655), written as a native body file; boolean regression fixture | ODC-By-1.0 |
 | solidcore/crates/solidcore-ops/tests/data/issue_17595_imported_edge_off_its_face.record.json | HuggingAI4Engineering | a second 3 mm cube cut by the kernel from the same part (CADGenBench task 248, revision f76f9655), as a body record with one edge at the tolerance the STEP import gave it; boolean regression fixture | ODC-By-1.0 |
@@ -960,8 +941,6 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/model/drawing_revision.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/drawing_print.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/drawing_resources.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
-| assets/locales/pending/ka-catch-up-2.json | Davit Matchakhelidze (devius) | Original Georgian translation of SolidCraft's English strings, written with Claude Code from the meaning of each English string; terminology and doubtful strings decided by a native Georgian speaker; no commercial CAD text used | MIT OR Apache-2.0 |
-| assets/locales/pending/ka-catch-up-ui.json | Davit Matchakhelidze (devius) | Original Georgian translation of SolidCraft's English strings, written with Claude Code from the meaning of each English string; terminology and doubtful strings decided by a native Georgian speaker; no commercial CAD text used | MIT OR Apache-2.0 |
 | tests/step-regressions/block_edge_off_its_face.step | SolidCraft contributors | written entity by entity from formulas (a block whose edge curve lies 2 um off its face); import regression fixture | MIT OR Apache-2.0 |
 | tests/step-regressions/hole_round_revolved.step | SolidCraft contributors | exported by SolidCraft 0.30.1 from public commands (a 30 x 30 x 10 block, a 14 mm hole, a 1 mm round on its top edge), inserted and exported again; import regression fixture | MIT OR Apache-2.0 |
 | tests/step-regressions/torus_patch_and_rest.step | SolidCraft contributors | exported by SolidCraft 0.30.1 from public commands (solid.torus R 12, r 2); import regression fixture | MIT OR Apache-2.0 |
@@ -975,12 +954,10 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | .agents/skills/solidcraft-modernize/SKILL.md | Theo Browne (tstack modernize), adapted for SolidCraft | https://github.com/t3dotgg/tstack | MIT (.agents/skills/LICENSE-tstack) |
 | .agents/skills/solidcraft-takeover/SKILL.md | Theo Browne (tstack takeover), adapted for SolidCraft | https://github.com/t3dotgg/tstack | MIT (.agents/skills/LICENSE-tstack) |
 | assets/locales/eu.json | Ehuntabi | Original Basque (euskara) translation of SolidCraft's English command labels, written with Claude Code from the meaning of each English string; terms from Euskaltzaindia, Elhuyar, Itzuli and Euskalterm; not yet reviewed by a Basque speaker with CAD vocabulary; no commercial CAD text used | MIT OR Apache-2.0 |
-| assets/locales/pending/plane-square-to-line.json | SolidCraft contributors | Original Construct plane command label, help text and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/plane_square_to_line.svg | SolidCraft contributors | original construction icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/rotate_member.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | tests/step-regressions/net_steps_back_within_tolerance.step | SolidCraft contributors | written entity by entity from formulas (a tetrahedron whose spline face's control net steps back 0.5 um); import regression fixture | MIT OR Apache-2.0 |
 | `assets/locales/pending/linked-file-folders.json` | SolidCraft contributors | Original linked-files-from-other-folders question and preference translations | MIT OR Apache-2.0 |
-| assets/locales/pending/plugin-design-events.json | SolidCraft contributors | Original plugin design-change messages and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/rect_edge_center.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | docs/design/drawing-ui/add-sheet.png | SolidCraft contributors | original UI mockup of the Drawing workspace, rendered from an HTML mockup that uses the original SolidCraft drawing icons; no third-party artwork, and not a screenshot of any other CAD product | MIT OR Apache-2.0 |
 | docs/design/drawing-ui/annotate.png | SolidCraft contributors | original UI mockup of the Drawing workspace, rendered from an HTML mockup that uses the original SolidCraft drawing icons; no third-party artwork, and not a screenshot of any other CAD product | MIT OR Apache-2.0 |
@@ -1007,11 +984,8 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/flat/window_other.svg | SolidCraft contributors | single-colour application/navigation icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/small/window_here.svg | SolidCraft contributors | small-slot icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/small/window_other.svg | SolidCraft contributors | small-slot icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/basque-second-batch.json | Ehuntabi | Original Basque (euskara) translation of 145 more of SolidCraft's English command labels (sketch, solid, construct, surface, view, file, inspect, parameters and browser commands), written with Claude Code from the meaning of each English string; terms from the same glossary as the first batch (Euskaltzaindia, Elhuyar, Itzuli, Euskalterm); not yet reviewed by a Basque speaker with CAD vocabulary; no commercial CAD text used | MIT OR Apache-2.0 |
 | assets/locales/pt-PT.json | acebear17 | Original European Portuguese (Portugal) translation of SolidCraft's English catalog; no commercial CAD text used | MIT OR Apache-2.0 |
 | `assets/locales/pending/note-legacy-centre.json` | SolidCraft contributors | Original note alignment label | MIT OR Apache-2.0 |
-| assets/locales/pending/agent-chat-continue.json | SolidCraft contributors | Original agent chat interruption and task continuation strings and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/appearance-library-favorites.json | SolidCraft contributors | Original Appearance library Favorites and auto-load labels and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/constraint_angle.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/constraint_concentric.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/constraint_distance.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
@@ -1020,27 +994,11 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/model/constraint_mate.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/constraint_point_on_axis.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/constraint_tangent.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/assistant-context-full.json | SolidCraft contributors | Original Assistant context-window trimming strings and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/assistant-current-stage.json | SolidCraft contributors | Original Assistant current-step strings and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/axes-turn-around.json | SolidCraft contributors | original UI messages and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/flat/turn_around.svg | SolidCraft contributors | original monochrome half-turn navigation icon (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/flat/link.svg | Nathan-Dane | chain badge for a component linked to another design file, drawn for #14236 and given in that PR's discussion; the master re-cuts that drawing to the icon rules (absolute path data, no transform) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/flat/link_broken.svg | Nathan-Dane | broken-chain badge for a component whose linked file is missing, drawn for #14236 and given in that PR's discussion; the master re-cuts that drawing to the icon rules (absolute path data, no transform) | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/browser-tree-panel.json | SolidCraft contributors | Original Browser tree panel strings and their translations; no commercial CAD text used | MIT OR Apache-2.0 |
-| assets/locales/pending/cadmpeg-step-iges-export.json | SolidCraft contributors | Original cadmpeg STEP/IGES export setting label and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/czech-translation-completion-2.json | SolidCraft contributors | Original Czech translations of existing UI messages | MIT OR Apache-2.0 |
-| assets/locales/pending/czech-translation-completion-3.json | SolidCraft contributors | Original Czech translations of existing UI messages | MIT OR Apache-2.0 |
-| assets/locales/pending/czech-translation-completion-4.json | SolidCraft contributors | Original Czech translations of existing UI messages | MIT OR Apache-2.0 |
-| assets/locales/pending/czech-translation-completion.json | SolidCraft contributors | Original Czech translations of existing UI messages | MIT OR Apache-2.0 |
-| assets/locales/pending/dimension-window-parameters.json | SolidCraft contributors | Original dimension window parameter row labels and note | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/dome.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/drawing-auto-centre-marks.json | SolidCraft contributors | Original command labels and translations for automatic centre marks | MIT OR Apache-2.0 |
-| assets/locales/pending/drawing-balloon-delete.json | SolidCraft contributors | Original command label for Delete Balloon and its translations | MIT OR Apache-2.0 |
-| assets/locales/pending/drawing-centre-marks.json | SolidCraft contributors | Original command labels and translations for drawing centre marks and lines | MIT OR Apache-2.0 |
 | `assets/locales/pending/drawing-dimension-overall.json` | SolidCraft contributors | Original overall size dimension labels | MIT OR Apache-2.0 |
-| assets/locales/pending/drawing-dimension-reason.json | SolidCraft contributors | Original drawing Dimension tool refusal strings and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/drawing-picker.json | SolidCraft contributors | Original drawing picker strings and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/extrude-new-sketch.json | SolidCraft contributors | Original New Sketch button, hint and status messages and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/finger_joint.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | `assets/locales/pending/frame-continuous-paths.json` | SolidCraft contributors | Original continuous frame-member labels and translations | MIT OR Apache-2.0 |
 | `assets/locales/pending/frame-cope-templates.json` | SolidCraft contributors | Original round-tube cope command labels and translations | MIT OR Apache-2.0 |
@@ -1057,30 +1015,18 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | assets/icons/ui/design/svg/help/help_pattern_circular.svg | SolidCraft contributors | tooltip example illustration (64 grid, before/after of the tool), original SolidCraft artwork | MIT OR Apache-2.0 |
 | assets/icons/ui/design/svg/help/help_pattern_rectangular.svg | SolidCraft contributors | tooltip example illustration (64 grid, before/after of the tool), original SolidCraft artwork | MIT OR Apache-2.0 |
 | assets/icons/ui/design/svg/help/help_sweep.svg | SolidCraft contributors | tooltip example illustration (64 grid, before/after of the tool), original SolidCraft artwork | MIT OR Apache-2.0 |
-| assets/locales/pending/hover-edge-lit.json | SolidCraft contributors | Original Fillet and Chamfer lit-edge preference label, help text and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/isolate-display-modes.json | SolidCraft contributors | Original strings for how Isolate shows the rest of the model, and their translations; no commercial CAD text used | MIT OR Apache-2.0 |
-| assets/locales/pending/ka-update.json | David Machakhelidze (devius) | Original Georgian translation of SolidCraft's English strings, written with Claude Code from the meaning of each English string; terminology and doubtful strings decided by a native Georgian speaker; no commercial CAD text used | MIT OR Apache-2.0 |
-| assets/locales/pending/kicad-holes.json | SolidCraft contributors | Original KiCad import holes option labels and translations | MIT OR Apache-2.0 |
 | assets/locales/lo.json | @bounkirdni-2025 | Original Lao translation of SolidCraft English labels | MIT OR Apache-2.0 |
 | assets/platforms/macos/PreviewExtension.Info.plist.in | SolidCraft contributors | Original Info.plist template of the Quick Look preview extension, laid out like the app's own Info.plist.in | MIT OR Apache-2.0 |
 | assets/platforms/macos/ThumbnailExtension.Info.plist.in | SolidCraft contributors | Original Info.plist template of the Quick Look thumbnail extension, laid out like the app's own Info.plist.in | MIT OR Apache-2.0 |
-| assets/locales/pending/measure-dual-units.json | SolidCraft contributors | Original dual measurement option translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/mesh_reduce.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
-| assets/locales/pending/navigation-bar-unisolate.json | SolidCraft contributors | Original navigation bar Unisolate strings and their translations; no commercial CAD text used | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/flat/unisolate.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/flat/isolate.svg | SolidCraft contributors | original icon master (64 grid) | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/new-body-default.json | SolidCraft contributors | Original New Body default preference strings and translations | MIT OR Apache-2.0 |
 | `assets/locales/pending/openai-responses.json` | SolidCraft contributors | Original OpenAI Responses settings messages and translations | MIT OR Apache-2.0 |
 | `assets/locales/pending/part-finish.json` | SolidCraft contributors | Original material and finish labels | MIT OR Apache-2.0 |
 | `assets/locales/pending/pdf-real-text.json` | SolidCraft contributors | Original PDF text option labels | MIT OR Apache-2.0 |
 | `assets/locales/pending/plane-resize.json` | SolidCraft contributors | Original plane resize labels | MIT OR Apache-2.0 |
-| assets/locales/pending/plugin-edit-form.json | SolidCraft contributors | Original plugin operation form messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/plugin-importer-buttons.json | SolidCraft contributors | Original messages for the buttons of the file-first importer dialog and their translations | MIT OR Apache-2.0 |
-| assets/locales/pending/plugin-replacement-version-review.json | SolidCraft contributors | Original install/update/replace labels and version-comparison localisation written for SolidCraft issue #18762 from the English UI copy; no third-party artwork or copied interface text | MIT OR Apache-2.0 |
 | `assets/locales/pending/plugin-user-storage.json` | SolidCraft contributors | Original plugin per-user settings conflict and removal translations | MIT OR Apache-2.0 |
 | crates/gpu/src/view/ground_shadow.rs | SolidCraft contributors | original GPU coverage projection and separable Gaussian WGSL, embedded as Rust source; derived from analytic projection and Gaussian weights | MIT OR Apache-2.0 |
-| assets/locales/pending/pulley-insert.json | SolidCraft contributors | Original timing-pulley UI strings and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/rhino-export.json | SolidCraft contributors | Original Rhino export label and translations | MIT OR Apache-2.0 |
 | `assets/locales/pending/right-drag-orbit.json` | SolidCraft contributors | Original Right-drag orbit preset label and help text, with translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/shaft_spline.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/press_in_hardware.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
@@ -1090,16 +1036,11 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/model/c_vertical.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/merge_lines.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | `assets/locales/pending/sketch-open-view.json` | SolidCraft contributors | Original Sketch Palette open-view labels, help text and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/sketch-paste-in-place.json | SolidCraft contributors | Original Paste in Place string and its translations; no commercial CAD text used | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/sketch3d.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand Licence (LICENSE-BRAND) |
 | tests/step-regressions/rod_cross_hole_rim_off_curve_start.step | SolidCraft contributors | written entity by entity from formulas (a rod with a cross hole whose exit rim's vertex is off its closed curve's start); import regression fixture | MIT OR Apache-2.0 |
 | tests/step-regressions/rounded_disc_cut_vertices_off.step | SolidCraft contributors | written entity by entity from formulas (a rounded disc cut off at x = 8.5, the cut's oval edge with its vertices 1e-7 mm off it); import regression fixture | MIT OR Apache-2.0 |
-| assets/locales/pending/step-source-links.json | SolidCraft contributors | Original STEP source-link preference labels and help text | MIT OR Apache-2.0 |
 | tests/step-regressions/swept_tube_last_wall.step | SolidCraft contributors | exported by SolidCraft 0.46.2 from the public commands of #21379 (a circle swept along a 3D spline), cut down to the last wall and its two caps; import regression fixture | MIT OR Apache-2.0 |
 | solidcore/crates/solidcore-step/tests/fixtures/stepped_tapered_hole.step | SolidCraft contributors | Invented block with a stepped 4° tapered through-hole, written by SolidCraft and published in solidcore issue #3253; no user part, no third-party geometry; STEP import test fixture | MIT OR Apache-2.0 |
-| assets/locales/pending/svg-insert-dpi.json | SolidCraft contributors | Original label for the Resolution row of Insert SVG and its translations | MIT OR Apache-2.0 |
-| assets/locales/pending/timeline-2d-banner-text.json | SolidCraft contributors | Original English UI messages and their Czech, Arabic, Hebrew, Japanese, Vietnamese and Chinese translations | MIT OR Apache-2.0 |
-| assets/locales/pending/timeline-2d.json | SolidCraft contributors | Original 2D Timeline UI labels and translations | MIT OR Apache-2.0 |
 | docs/book/src/generated/timeline-2d-assembly.png | SolidCraft contributors | copy of docs/screenshots/timeline-2d-assembly.png made by `cargo xtask book` (gitignored) | MIT OR Apache-2.0 |
 | docs/book/src/generated/timeline-2d-corridor-selection.png | SolidCraft contributors | copy of docs/screenshots/timeline-2d-corridor-selection.png made by `cargo xtask book` (gitignored) | MIT OR Apache-2.0 |
 | docs/book/src/generated/timeline-2d-corridor-smart-inset.png | SolidCraft contributors | copy of docs/screenshots/timeline-2d-corridor-smart-inset.png made by `cargo xtask book` (gitignored) | MIT OR Apache-2.0 |
@@ -1135,47 +1076,10 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | docs/screenshots/timeline-2d-icon-in-1d-dark.png | SolidCraft contributors | screenshot of SolidCraft itself: the 1D History's right end in the dark theme: the 2D view switch (three component rows, one blue step) and the menu | MIT OR Apache-2.0 |
 | docs/screenshots/timeline-2d-icon-in-1d-light.png | SolidCraft contributors | screenshot of SolidCraft itself: the 1D History's right end in the light theme, with the 2D view switch | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/eraser.svg | SolidCraft contributors | Original SolidCraft eraser icon master | SolidCraft Brand Licence (LICENSE-BRAND) |
-| assets/locales/pending/agent-chat-export.json | SolidCraft contributors | Original Assistant conversation export strings and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/agent-chat-service-tier.json | SolidCraft contributors | Original Assistant service tier labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/assistant-model-changes.json | SolidCraft contributors | Original Assistant model-change labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/component-export-filename.json | SolidCraft contributors | Original component filename template help and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/czech-translation-completion-5.json | SolidCraft contributors | Original Czech translations of existing UI messages | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/dogbone.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
-| assets/locales/pending/dogbone.json | SolidCraft contributors | Original Dogbone command strings and translations | MIT OR Apache-2.0 |
 | crates/sketch/assets/fonts/drawing-symbols/SolidCraftDrawingSymbols.ttf | The Adwaita Fonts and Iosevka authors, SolidCraft subset | https://github.com/GNOME/adwaita-fonts/blob/51.0/mono/AdwaitaMono-Regular.ttf, three-glyph subset U+21A7, U+2334 and U+2335, renamed for drawing text | SIL OFL 1.1 |
 | crates/sketch/assets/fonts/drawing-symbols/OFL.txt | The Adwaita Fonts authors | Unmodified accompanying licence from https://github.com/GNOME/adwaita-fonts/blob/51.0/LICENSE | SIL OFL 1.1 |
-| assets/locales/pending/forms-support-repair.json | SolidCraft contributors | Original retained Forms support repair labels, help and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-boundary-collapse.json | SolidCraft contributors | Original Forms boundary Collapse messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-browser-check.json | SolidCraft contributors | Original Forms browser diagnostic messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-browser-combination.json | SolidCraft contributors | Original Forms browser combination messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-browser-transform.json | SolidCraft contributors | Original Forms browser transform messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-check-worker-bound.json | SolidCraft contributors | Original Forms bounded diagnostic worker messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-command-worker-bound.json | SolidCraft contributors | Original Forms bounded command worker messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-compact-editor.json | SolidCraft contributors | Original Forms compact editor labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-editor-availability.json | SolidCraft contributors | Original Forms editor availability messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-exact-face-picking.json | SolidCraft contributors | Original Forms face-picking status and help translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-exact-insert.json | SolidCraft contributors | Original Forms exact insertion labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-finish-diagnostics.json | SolidCraft contributors | Original Forms finishing diagnostic messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-fresh-cap.json | SolidCraft contributors | Original Forms cap creation messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-parameter-availability.json | SolidCraft contributors | Original Forms parameter availability messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-prototype.json | SolidCraft contributors | Original Forms workbench controls, help and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-refined-erase-fill.json | SolidCraft contributors | Original Forms refined Erase and Fill messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-refined-fill.json | SolidCraft contributors | Original Forms refined Fill messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-refined-unweld.json | SolidCraft contributors | Original Forms refined Unweld messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-refined-weld-dialog.json | SolidCraft contributors | Original Forms refined Weld dialog messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-refined-weld.json | SolidCraft contributors | Original Forms refined Weld messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-region-selection.json | SolidCraft contributors | Original Forms region selection labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-remove-cap.json | SolidCraft contributors | Original Forms cap removal messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-selection-frame.json | SolidCraft contributors | Original Forms selection orientation labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-selection-summary.json | SolidCraft contributors | Original Forms selection summaries and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-soft-selection.json | SolidCraft contributors | Original Forms soft selection labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-tool-availability.json | SolidCraft contributors | Original Forms tool availability messages and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-transform-feedback.json | SolidCraft contributors | Original Forms transform feedback labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/forms-translation-snap.json | SolidCraft contributors | Original Forms translation snapping labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/importer-progress-stage.json | SolidCraft contributors | Original importer progress messages and translations | MIT OR Apache-2.0 |
 | assets/platforms/windows/solidcraft-registry.wxi | PhotoCraft / SolidCraft contributors | PhotoCraft packaging templates (https://github.com/storytold/photocraft), adapted for SolidCraft (split out of solidcraft.wxs) | Apache-2.0 |
-| assets/locales/pending/plugin-optional-capability-review.json | SolidCraft contributors | Original optional capability review labels and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/plugin-permission-comparison.json | SolidCraft contributors | Original permission comparison labels and translations | MIT OR Apache-2.0 |
 | `assets/locales/pending/sketch-selected-constraint-glyphs.json` | SolidCraft contributors | Original Sketch Palette display label and translations | MIT OR Apache-2.0 |
 | tests/step-regressions/bent_strip_micrometre_cuts.step | SolidCraft contributors | written by SolidCraft from the commands of #22579 (a bent strip with two micrometre cuts, exported); import regression fixture | MIT OR Apache-2.0 |
 | tests/step-regressions/elliptic_segment.step | SolidCraft contributors | written entity by entity from formulas (the segment of the kernel case of tangency-labs/solidcraft#3208 with its ellipse 10 x 6 instead of 10 x 10); offset curve regression fixture | MIT OR Apache-2.0 |
@@ -1184,13 +1088,8 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/model/sheet_corner_butt.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/sheet_corner_overlap.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/sheet_corner_overlap_flipped.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
-| assets/locales/pending/surface-fillet.json | SolidCraft contributors | Original Surface Fillet and Surface Chamfer command labels, help text and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/surface-morph.json | SolidCraft contributors | Original Morph command, help and dialog labels and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/morph.svg | SolidCraft contributors | Original isometric Morph icon | MIT OR Apache-2.0 |
-| assets/locales/pending/surface-offset-curve.json | SolidCraft contributors | Original Offset Curve command label, help text and translations | MIT OR Apache-2.0 |
-| assets/locales/pending/svg-insert-simplify-auto.json | SolidCraft contributors | Original Insert SVG/DXF Simplify Auto tip strings and translations | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/model/tab_slot.svg | SolidCraft contributors | original icon master (64 grid) | MIT OR Apache-2.0 |
-| assets/locales/pending/view-frame-set-as.json | SolidCraft contributors | View orientation (Set as Front / Top) strings and their translations; no commercial CAD text used | MIT OR Apache-2.0 |
 | crates/look/icons/design/svg/flat/weld_both_sides.svg | Nathan-Dane | original icon master (64 grid) | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/flat/weld_corner_mitre.svg | Nathan-Dane | original icon master (64 grid) | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/flat/weld_corner_wrap.svg | Nathan-Dane | original icon master (64 grid) | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
@@ -1260,6 +1159,12 @@ Original SolidCraft drawings, Open for owner review; no runtime assignments.
 | crates/look/icons/design/svg/model/weld_type_stud.svg | Nathan-Dane | original icon master (64 grid) | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
 | crates/look/icons/design/svg/model/weld_type_ultrasonic.svg | Nathan-Dane | original icon master (64 grid) | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
 | assets/platforms/linux/io.tangencylabs.solidcraft.workshop-links.desktop | SolidCraft contributors | Written for SolidCraft | Apache-2.0 |
+| assets/locales/pending/assistant-mcp-bridge.json | SolidCraft contributors | Original Assistant bridge tool names and translations | MIT OR Apache-2.0 |
+| `assets/locales/pending/descriptive-mouse-mappings.json` | SolidCraft contributors | Original mouse mapping labels and preference text, with translations | MIT OR Apache-2.0 |
+| assets/locales/pending/drive-joints-filter-constrained.json | SolidCraft contributors | Original Drive Joints constraint and suppression notices | MIT OR Apache-2.0 |
+| crates/io/src/native_cad/fixtures/loose_block.FCStd | SolidCraft contributors | original test compound of a 10 × 20 × 30 mm box, a wire of 4 of its own edges, a line and a point clear of it, saved by FreeCAD 26.3 run as an external program (`make_loose_block_fcstd.py` beside it); no third-party geometry | MIT OR Apache-2.0 |
+| `assets/locales/pending/hole-remember-last.json` | SolidCraft contributors | Original Hole dialog remember-last-settings option labels and translations | MIT OR Apache-2.0 |
+| assets/locales/pending/native-picker-unavailable.json | SolidCraft contributors | Original native file dialog recovery message and translations | MIT OR Apache-2.0 |
 
 ## Code adapted from sibling projects
 
@@ -1798,3 +1703,26 @@ The original adapters in `crates/engine/src/cmd/render/library.rs`, the generate
 
 | distribution/SolidCraft-Render-Showcase.zip | SolidCraft contributors and the explicitly credited original model/UI/resource authors | byte-verified selected collaborator package of reviewed native media, editable sample, recipes and public provenance; contained attribution and existing SELENE lettering notices retained; no fonts or executable binaries | MIT OR Apache-2.0 for new contributions; referenced original notices retained |
 | distribution/SolidCraft-Render-Showcase.json | SolidCraft contributors | original verified delivery archive manifest with exact SHA-256, member count and bounded scope | MIT OR Apache-2.0 |
+| assets/branding/cds/cds-logo.png | Andrej Češarek (CDS) | CDS company logo, supplied by its owner for this fork | All rights reserved, used with the owner's permission |
+| assets/branding/cds/cds-letters-mask.png | Andrej Češarek (CDS) | Mask of the CDS letters, made for the fork's app icon from the owner's CDS logo | All rights reserved, used with the owner's permission |
+| assets/icons/app/shared/source/mark-gold-512.png | Andrej Češarek (CDS) | The mark of the fork's app icon in the owner's gold (#C8A96E), 512 px, derived from the SolidCraft mark | All rights reserved, used with the owner's permission |
+| assets/icons/app/shared/source/make_cds_icon.py | Andrej Češarek (CDS) | Script that turns the SolidLab icon (solidlab-1024.png) into all platform icon files | All rights reserved, used with the owner's permission |
+| assets/icons/app/shared/source/solidlab-1024.png | Andrej Češarek (CDS) | The SolidLab app icon (black plate, gold border, gold cube), 1024 px, drawn by the owner | All rights reserved, used with the owner's permission |
+| assets/icons/app/shared/source/solidlab.svg | Andrej Češarek (CDS) | The SolidLab app icon as a vector drawing, drawn by the owner | All rights reserved, used with the owner's permission |
+| crates/viewport/src/app_icon_512.rgba | Andrej Češarek (CDS) | Raw 512 px RGBA render of the fork's SolidLab app icon, written by make_cds_icon.py and compiled into the app | All rights reserved, used with the owner's permission |
+| assets/platforms/windows/banner.bmp | Andrej Češarek (CDS) | Installer banner: the gold SolidCraft mark, drawn for this fork | MIT OR Apache-2.0 |
+| assets/platforms/windows/dialog.bmp | Andrej Češarek (CDS) | Installer side panel with the CDS logo, drawn for this fork | All rights reserved, used with the owner's permission |
+| assets/icons/app/web/apple-touch-icon.png | Andrej Češarek (CDS) | The SolidLab icon for the web app's home-screen icon | MIT OR Apache-2.0 |
+| assets/icons/app/web/solidcraft-icon.svg | Andrej Češarek (CDS) | The SolidLab icon as the web app's page icon | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_airfoil.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_dogbone.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_export.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_infill.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_lego.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_offset_body.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_offset_sketch.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_send.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_supershape.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/print_vent.svg | Andrej Češarek (CDS) | Original icon master for the 3D PRINT tool, drawn for this fork (64 grid) | MIT OR Apache-2.0 |
+| assets/locales/sl.json | Andrej Češarek (CDS) | Original Slovenian translation of SolidCraft's English catalog, written for this fork; no commercial CAD text used | MIT OR Apache-2.0 |
+| crates/look/icons/design/svg/model/true_scale.svg | Andrej Češarek (CDS) | Gold carrot icon for the 1:1 true-scale view, drawn for this fork | MIT OR Apache-2.0 |

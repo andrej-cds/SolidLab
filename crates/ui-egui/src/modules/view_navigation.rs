@@ -130,6 +130,7 @@ fn slot_action(app: &SolveApp, state: &ViewState, slot: &Slot) -> Option<Action>
         "look_at" => navigation(NavigationAction::LookAtSelection),
         "projection" => navigation(NavigationAction::SetProjection { perspective: !state.perspective }),
         LINE_WIDTH => navigation(NavigationAction::ToggleLineWidth),
+        "true_scale" => navigation(NavigationAction::ToggleTrueScale),
         ISOLATE => command(if pressed { "browser.unisolate" } else { "browser.isolate" }, json!({})),
         _ => {
             let id = slot.command?;
@@ -198,6 +199,7 @@ struct ViewState {
     can_isolate: bool,
     isolate_others: solidcraft_engine::schema::view_navigation::IsolateShow,
     isolate_pick: bool,
+    true_scale: bool,
 }
 
 impl ViewState {
@@ -214,6 +216,7 @@ impl ViewState {
             "ambient_occlusion" => self.ambient_occlusion,
             // On while an Isolate is in effect, in the strong fill (`Catalogue::strong`).
             ISOLATE => self.isolating,
+            "true_scale" => self.true_scale,
             _ => false,
         }
     }
@@ -251,6 +254,7 @@ impl ViewState {
             can_isolate: prefs.navigation_bar.slots.iter().any(|id| id == ISOLATE) && can_isolate(app),
             isolate_others: prefs.isolate_others,
             isolate_pick: prefs.isolate_others_pick,
+            true_scale: crate::true_scale::active(),
         }
     }
 }
@@ -352,6 +356,7 @@ fn run(app: &mut SolveApp, target: &ActionRef) {
             NavigationAction::LookAtSelection => crate::viewport::look_at_selection(app),
             NavigationAction::SetProjection { perspective } => set_projection(app, *perspective),
             NavigationAction::ToggleLineWidth => drawing_sheet_page::toggle_line_width(app),
+            NavigationAction::ToggleTrueScale => crate::true_scale::toggle(app),
             NavigationAction::SheetFit => drawing_sheet_page::fit(app),
             NavigationAction::SheetActualSize => drawing_sheet_page::set_navigation_zoom(app, 1.0),
             NavigationAction::ResetBar => {

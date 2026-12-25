@@ -35,15 +35,21 @@ use solidcraft_theme::Tokens;
 pub const STORE_BUILD: bool = cfg!(feature = "mas");
 
 /// The repository releases come from.
-pub const REPO: &str = "tangency-labs/solidcraft";
+pub const REPO: &str = "andrej-cds/SolidLab";
 /// The one request an update check makes.
-pub const LATEST_API: &str = "https://api.github.com/repos/tangency-labs/solidcraft/releases/latest";
+pub const LATEST_API: &str = "https://api.github.com/repos/andrej-cds/SolidLab/releases/latest";
 /// Where Download goes when no package fits this installation.
-pub const RELEASES_PAGE: &str = "https://github.com/tangency-labs/solidcraft/releases/latest";
-/// Release pages and assets must be on GitHub, under this repository. The repository moved to the
-/// `tangency-labs` organisation, so releases may still name either owner (older releases and the
-/// links GitHub redirects keep the old one).
-const RELEASE_PREFIXES: [&str; 2] = ["https://github.com/bherbruck/solidcraft/releases/", "https://github.com/tangency-labs/solidcraft/releases/"];
+pub const RELEASES_PAGE: &str = "https://github.com/andrej-cds/SolidLab/releases/latest";
+/// Release pages and assets must be on GitHub, under this repository. The repository is moving
+/// to the `tangency-labs` organisation, so releases may name either owner (the API request stays
+/// on the old name, which GitHub redirects after a transfer).
+const RELEASE_PREFIXES: [&str; 4] = [
+    "https://github.com/andrej-cds/SolidLab/releases/",
+    // The repository's earlier name, which older releases and their links still carry.
+    "https://github.com/andrej-cds/CDS-SolidCraft/releases/",
+    "https://github.com/bherbruck/solidcraft/releases/",
+    "https://github.com/tangency-labs/solidcraft/releases/",
+];
 
 /// A release page or asset URL: github.com, one of the two owners, exactly `solidcraft`, then
 /// `/releases/` (the trailing slash rules out look-alike names such as `solidcraft-evil`).
@@ -104,7 +110,7 @@ pub fn comparable(v: &semver::Version) -> semver::Version {
 /// candidate and nightly releases are all tagged `v<version>`), else, for a development build or
 /// a string that is not a version, the release history.
 pub fn release_notes_url(version: &str, release_build: bool) -> String {
-    const HISTORY: &str = "https://github.com/tangency-labs/solidcraft/releases";
+    const HISTORY: &str = "https://github.com/andrej-cds/SolidLab/releases";
     if release_build && parse_version(version).is_some() && version.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+')) {
         format!("{HISTORY}/tag/v{version}")
     } else {
@@ -112,10 +118,17 @@ pub fn release_notes_url(version: &str, release_build: bool) -> String {
     }
 }
 
-/// `latest` (a release tag) is a stable release newer than the `current` build.
+/// `latest` (a release tag) is a stable release newer than the `current` build. A CDS fix
+/// between upstream releases (`0.27.2-cds.1`: after 0.27.1, before upstream 0.27.2) counts as
+/// stable too.
 pub fn is_newer(latest: &str, current: &str) -> bool {
     let (Some(latest), Some(current)) = (parse_version(latest), parse_version(current)) else { return false };
-    latest.pre.is_empty() && latest > comparable(&current)
+    (latest.pre.is_empty() || is_cds_fix(&latest)) && latest > comparable(&current)
+}
+
+/// A CDS fork release between upstream ones: `<next upstream>-cds.N`.
+pub fn is_cds_fix(v: &semver::Version) -> bool {
+    v.pre.as_str().strip_prefix("cds.").is_some_and(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()))
 }
 
 /// This build's version: the release workflow's `SOLIDCRAFT_VERSION` (with any nightly suffix)
@@ -469,7 +482,7 @@ impl InstallKind {
 }
 
 /// The release asset that installs or replaces this installation, by its fixed name
-/// (docs/releasing.md: `solidcraft-windows-x64.msi`, `solidcraft-linux-x86_64.AppImage`, …), or
+/// (`SolidLab-windows-x64.msi`, `SolidLab-macos-universal.dmg`; the Linux packages keep `solidcraft-linux-x86_64.AppImage`, …), or
 /// the versioned name for the packages without one. `arch` is `std::env::consts::ARCH`.
 pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<String> {
     let unix = match arch {
@@ -490,13 +503,13 @@ pub fn asset_name(kind: &InstallKind, arch: &str, version: &str) -> Option<Strin
         InstallKind::Deb { .. } => format!("solidcraft-linux-{}.deb", unix?),
         InstallKind::Rpm => format!("solidcraft-linux-{}.rpm", unix?),
         InstallKind::LinuxTarball => format!("solidcraft-{version}-linux-{}.tar.gz", unix?),
-        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("solidcraft-windows-{}.msi", windows?),
-        InstallKind::WindowsPortable => format!("solidcraft-windows-{}-portable.zip", windows?),
+        InstallKind::WindowsMsi | InstallKind::WindowsMsiPerUser => format!("SolidLab-windows-{}.msi", windows?),
+        InstallKind::WindowsPortable => format!("SolidLab-windows-{}-portable.zip", windows?),
         // The lone .exe updates from the portable zip: the same solidcraft.exe, compressed (the
         // raw x64 .exe is 2-3 times the download). Releases without the zip fall back to the .exe
         // (`Release::asset_for`).
-        InstallKind::WindowsExe => format!("solidcraft-windows-{}-portable.zip", windows?),
-        InstallKind::MacApp(_) => format!("solidcraft-macos-{}.dmg", unix?),
+        InstallKind::WindowsExe => format!("SolidLab-windows-{}-portable.zip", windows?),
+        InstallKind::MacApp(_) => format!("SolidLab-macos-{}.dmg", unix?),
         InstallKind::Dev | InstallKind::Web | InstallKind::Other => return None,
     })
 }
@@ -597,10 +610,18 @@ impl Release {
     /// The asset that fits `kind` on `arch`, if this release has it.
     pub fn asset_for(&self, kind: &InstallKind, arch: &str) -> Option<&Asset> {
         let name = asset_name(kind, arch, self.version())?;
-        self.assets.iter().find(|a| a.name == name).or_else(|| {
+        let find = |wanted: &str| self.assets.iter().find(|a| a.name == wanted);
+        // Releases from before the SolidLab file names carry the same file as `solidcraft-…`.
+        let legacy = name.strip_prefix("SolidLab-").map(|rest| format!("solidcraft-{rest}"));
+        // The Mac build is published as one universal disk image for both processors.
+        let universal = matches!(kind, InstallKind::MacApp(_)).then(|| "SolidLab-macos-universal.dmg");
+        find(&name).or_else(|| legacy.as_deref().and_then(find)).or_else(|| universal.and_then(find)).or_else(|| {
             // A release without the portable zip: the raw x64 .exe it has always had.
-            let lone = format!("SolidCraft-{}-windows-x64.exe", self.version());
-            (*kind == InstallKind::WindowsExe && arch == "x86_64").then(|| self.assets.iter().find(|a| a.name == lone)).flatten()
+            if *kind != InstallKind::WindowsExe || arch != "x86_64" {
+                return None;
+            }
+            let version = self.version();
+            find(&format!("SolidLab-{version}-windows-x64.exe")).or_else(|| find(&format!("SolidCraft-{version}-windows-x64.exe")))
         })
     }
 
@@ -719,6 +740,8 @@ pub struct Updater {
     started: bool,
     /// An automatic check has started since launch (until then one is due at once).
     launch_checked: bool,
+    /// The Update window already opened by itself since launch (`update_popup`): once per start.
+    popup_done: bool,
     /// `SOLIDCRAFT_UPDATE_CHECK=0`: no checks at all.
     off: bool,
     /// When Check now was last pressed (Unix seconds).
@@ -914,6 +937,14 @@ fn poll(app: &mut SolveApp) {
                 && app.updater.release.as_ref().is_none_or(|known| !is_newer(&known.tag, &release.tag))
             {
                 app.updater.release = Some(release);
+            }
+            // The first automatic check after a start opens the window by itself, unless the
+            // user turned that off or skipped or put off this version.
+            if newer && !manual && !app.updater.popup_done && app.preferences.update_popup && offered(app).is_some() {
+                app.updater.open = true;
+            }
+            if !manual {
+                app.updater.popup_done = true;
             }
         }
         Err(e) => {
@@ -1369,6 +1400,7 @@ pub fn prefs_rows(app: &mut SolveApp, ui: &mut egui::Ui) {
             ui.add_enabled_ui(can, |ui| {
                 let check = ui_kit::checkbox(ui, tr!("update.check_automatically"), &mut app.preferences.check_updates);
                 crate::scenario::publish_target("prefs:check_updates", check.rect);
+                ui_kit::checkbox(ui, solidcraft_ui_text::tr("update.popup_at_start"), &mut app.preferences.update_popup);
             });
         }
     }

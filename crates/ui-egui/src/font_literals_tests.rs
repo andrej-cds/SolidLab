@@ -11,6 +11,9 @@ const ALLOWED_LITERALS: &[(&str, usize, &str)] = &[
     ("ui_kit/file_preview.rs", 1, "the 4:3 units a preview picture is laid out in, scaled to its slot: not a form metric"),
     ("ui_kit/intent/roles/notices.rs", 1, "the returned-views strip sits 64 points above the viewport's bottom edge, where view_windows placed it"),
     ("ui_kit/settings_search.rs", 2, "hidden off-screen areas that measure search matches: never drawn"),
+    ("help.rs", 1, "CDS fork: the large name SolidLab in the About window"),
+    ("viewport.rs", 1, "viewport status spinner: graphic diameter, not typography"),
+    ("ui_kit/panel.rs", 1, "CDS fork: the gold mark in a window title, a graphic, not typography"),
 ];
 
 pub(crate) fn test_only(attrs: &[syn::Attribute]) -> bool {

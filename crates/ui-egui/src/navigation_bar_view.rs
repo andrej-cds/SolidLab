@@ -144,6 +144,7 @@ fn preview_slot(app: &SolveApp, bar: &BarLayout, slot: &'static Slot, index: usi
         } else {
             bar.labels && !navigation_bar::strong(slot.id)
         },
+        text_only: bar.text_only && slot.kind != NavigationKind::Menu,
         rect,
         // The View menu's slot, by the name older scenarios use.
         alias: (slot.id == "display").then_some("nav:view"),
@@ -168,6 +169,12 @@ fn preview_slots(app: &SolveApp, bar: &BarLayout, editing: (NavCaps, bool)) -> V
 }
 
 pub(crate) fn show(app: &mut SolveApp, ui: &mut egui::Ui, rect: Rect) {
+    crate::true_scale::note_screen(ui.ctx());
+    // CDS: a bar saved before the 1:1 button existed gets it once, at the end.
+    const BEFORE_TRUE_SCALE: [&str; 10] = ["orbit", "pan", "zoom", "separator", "fit", "look_at", "home", "separator", "visual_style", "display"];
+    if app.preferences.navigation_bar.slots == BEFORE_TRUE_SCALE {
+        app.preferences.navigation_bar.slots.push("true_scale".into());
+    }
     if !app.ui.show_navigation_bar {
         return;
     }
@@ -273,6 +280,7 @@ fn live_slot<'a>(app: &SolveApp, root: &'a Node, bar: &BarLayout, slot: &'static
         } else {
             bar.labels && !navigation_bar::strong(slot.id)
         },
+        text_only: bar.text_only && !is_menu,
         dot: slot.id == SELECTION_MODE && crate::selection_mode::filters_off(app) > 0,
         context: Vec::new(),
     };
@@ -408,7 +416,7 @@ mod tests {
         let bar = NavigationBar::default();
         assert_eq!(
             bar.slots,
-            ["orbit", "pan", "zoom", "separator", "fit", "look_at", "home", "separator", "selection_mode", "visual_style", "display"]
+            ["orbit", "pan", "zoom", "separator", "fit", "look_at", "home", "separator", "selection_mode", "visual_style", "display", "true_scale"]
         );
         let flat = NavCaps { orbit: false, pick: false };
         for caps in [NavCaps::MODEL, NavCaps::RENDER, flat] {
