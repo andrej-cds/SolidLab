@@ -88,6 +88,7 @@ const PLACES: &[(&str, &str)] = &[
     ("VIEW", "view"),
     ("SHEET METAL", "sheetmetal"),
     ("WELDMENTS", "weldments"),
+    ("3D PRINT", "print3d"),
     ("ASSEMBLE MODE", "assemblemode"),
     ("FORM", "form"),
     ("DRAWING LAYOUT", "drawinglayout"),
