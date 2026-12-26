@@ -11,22 +11,23 @@ pub const HEIGHT: f32 = 24.0;
 pub fn colour(t: &Tokens, tint: &str) -> Color32 {
     match tint {
         "error" => t.error,
-        "sketch" => legible_on_bar(t.sketch, t.toolbar),
+        "sketch" => legible_on_bar(t.sketch, t.toolbar, t.text),
         "sketch_fixed" => t.sketch_fixed,
         _ => t.text_dim,
     }
 }
 
 /// CDS fork: the window's dark toolbar is a gold-brown, and the sketch blue read at 2.8:1 on it.
-/// A colour that is too dim for the bar is lifted towards white until it reads at 3:1; a colour that
-/// already reads (the light theme's) is returned unchanged.
-fn legible_on_bar(colour: Color32, bar: Color32) -> Color32 {
+/// A colour that is too dim for the bar is lifted towards the theme's text colour (a token, not a
+/// colour literal) until it reads at 3:1; a colour that already reads (the light theme's) is
+/// returned unchanged.
+fn legible_on_bar(colour: Color32, bar: Color32, towards: Color32) -> Color32 {
     let mut colour = colour;
     for _ in 0..8 {
         if solidcraft_theme::contrast_ratio(colour, bar) >= 3.0 {
             break;
         }
-        colour = colour.lerp_to_gamma(Color32::WHITE, 0.08);
+        colour = colour.lerp_to_gamma(towards, 0.12);
     }
     colour
 }
