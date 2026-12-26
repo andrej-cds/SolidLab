@@ -792,6 +792,7 @@ const NO_GRADE_YET: &[&str] = &[];
 /// The 14 old entries' ids and revisions as they were before the curated entries. A revision hashes the
 /// entry's provenance too, so these follow the table's path (`crates/doc/embedded/...` since main's
 /// asset move); the values in them are unchanged.
+// CDS fork: the five 3D-printing filaments (PLA, PETG, ABS, ASA, CF-Nylon) are rows of the same table, so they are old entries too.
 const OLD_REVISIONS: &[(&str, &str)] = &[
     ("solidcraft.builtin/material-default", "ebfbe86dae32d0761c399d76ac653d156485050683126dbe5854f4e3aae38c8d"),
     ("solidcraft.builtin/material-steel", "e4a342975e5bafb4342a9901dd3bf48e39b350f4e8d3b4c4ed42b30fedc52d83"),
@@ -807,6 +808,11 @@ const OLD_REVISIONS: &[(&str, &str)] = &[
     ("solidcraft.builtin/material-polycarbonate", "62033e9ffba5ce446fa522e76550a33dd8c57478f59ab3dfa01662c24036ff7f"),
     ("solidcraft.builtin/material-oak", "1ee586db279fcda58ef538bc2109df57a56f4c48bfa17b3e520a3237b48cee82"),
     ("solidcraft.builtin/material-glass", "6ac1cbcc10b52f86048bc56d3baf7f0397554c66a43a8cdc12a00fb56d0689a6"),
+    ("solidcraft.builtin/material-pla-3d-print", "94d91ae1b26ab4e0995b93fe13a64bdbeb7db75335b48328c7da6e586a37b26e"),
+    ("solidcraft.builtin/material-petg-3d-print", "95875e24fadf0d279e895db97c177c77bc4f4af1f2145c4e8bd314b075a5ec9c"),
+    ("solidcraft.builtin/material-abs-3d-print", "15ee5e31201ab227c406109f35c1c9e6ec13c586baf545b378872ed4dbccdbf1"),
+    ("solidcraft.builtin/material-asa-3d-print", "fbd789a9da0b7a258f414240187935b7bfea95105fbe4f833faa53ae479bea41"),
+    ("solidcraft.builtin/material-cf-nylon-3d-print", "99d97a54982bafb1f3d3d3b506c5f930fd612f477a9c1d1e3b212b18739a1818"),
 ];
 
 /// Every curated value says what it promises, where it holds and where it was read, and the entry

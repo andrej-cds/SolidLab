@@ -12649,6 +12649,7 @@
   "update.others_running_close_yourself": "Še vedno teče iz te namestitve: {what}. Posodobitev ne more zamenjati SolidLaba, dokler tečejo. Ta okna SolidLaba zaprite sami, da lahko vsako vpraša o svojih neshranjenih načrtih; Posodobi, ko so zaprta, konča strežnike MCP in počaka do minuto na okna.",
   "update.package_hint": "Ta kopija izvira iz: {kind}. Prenesite nov paket in ga namestite z:",
   "update.popup_at_start": "Ob zagonu prikaži okno, ko je na voljo posodobitev",
+  "update.popup_at_start_tip": "Ko ob zagonu najde novejšo različico, se odpre okno s ponudbo. Izklopljeno: posodobitev je vidna samo v vrstici stanja in v Nastavitvah.",
   "update.prefs_dev": "To je razvojna različica ({version}): ne preverja posodobitev.",
   "update.prefs_flatpak": "Ta kopija ({version}) se posodablja prek Flatpaka: zaženite {command} ali uporabite središče za programe. SolidLab ne preverja.",
   "update.prefs_label": "Posodobitve",

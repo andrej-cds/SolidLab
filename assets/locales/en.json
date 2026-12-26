@@ -9917,6 +9917,7 @@
   "update.no_notes": "This release has no notes.",
   "update.package_hint": "This copy came from a {kind}. Download the new package, then install it with:",
   "update.popup_at_start": "Show a window when an update is available at start",
+  "update.popup_at_start_tip": "When a newer version is found at start, a window opens and offers it. Off: the update is only shown in the status bar and in Preferences.",
   "update.prefs_dev": "This is a development build ({version}): it doesn't check for updates.",
   "update.prefs_flatpak": "Flatpak updates this copy ({version}): run {command} or use your software center. SolidLab doesn't check.",
   "update.prefs_label": "Updates",

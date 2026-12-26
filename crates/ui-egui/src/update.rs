@@ -1668,7 +1668,9 @@ pub fn prefs_rows(app: &mut SolveApp, ui: &mut egui::Ui) {
                     .backing_on_hover_text(tr!("update.check_automatically_tip"))
                     .backing_on_disabled_hover_text(tr!("update.check_automatically_tip"));
                 crate::scenario::publish_target("prefs:check_updates", check.rect);
-                ui_kit::checkbox(ui, solidcraft_ui_text::tr("update.popup_at_start"), &mut app.preferences.update_popup);
+                ui_kit::checkbox(ui, solidcraft_ui_text::tr("update.popup_at_start"), &mut app.preferences.update_popup)
+                    .backing_on_hover_text(tr!("update.popup_at_start_tip"))
+                    .backing_on_disabled_hover_text(tr!("update.popup_at_start_tip"));
             });
         }
     }
