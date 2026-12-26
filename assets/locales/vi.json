@@ -9917,6 +9917,7 @@
   "update.no_notes": "Bản phát hành này không có ghi chú.",
   "update.package_hint": "Bản sao này được cài từ {kind}. Hãy tải về gói mới, sau đó cài đặt bằng lệnh:",
   "update.popup_at_start": "Hiện cửa sổ khi có bản cập nhật lúc khởi động",
+  "update.popup_at_start_tip": "Tự mở cửa sổ Cập nhật một lần mỗi lần khởi động khi tìm thấy phiên bản mới hơn. Tắt: chỉ mở khi bạn yêu cầu.",
   "update.prefs_dev": "Đây là bản dựng phát triển ({version}): không tự động kiểm tra bản cập nhật.",
   "update.prefs_flatpak": "Flatpak quản lý cập nhật bản sao này ({version}): hãy chạy {command} hoặc dùng trung tâm phần mềm của bạn. SolidLab không tự kiểm tra.",
   "update.prefs_label": "Bản cập nhật",

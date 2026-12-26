@@ -9917,6 +9917,7 @@
   "update.no_notes": "このリリースにはリリースノートがありません。",
   "update.package_hint": "このコピーは {kind} からインストールされました。新しいパッケージをダウンロードし、次のコマンドでインストールします:",
   "update.popup_at_start": "起動時に更新があればウィンドウを表示",
+  "update.popup_at_start_tip": "新しいバージョンが見つかると、起動ごとに1回、更新ウィンドウを自動で開きます。オフ: 自分で開いたときだけ表示されます。",
   "update.prefs_dev": "これは開発ビルド ({version}) のため、アップデートを確認しません。",
   "update.prefs_flatpak": "このコピー ({version}) は Flatpak が更新します: {command} を実行するか、ソフトウェアセンターを使ってください。SolidLab 自身は確認しません。",
   "update.prefs_label": "アップデート",

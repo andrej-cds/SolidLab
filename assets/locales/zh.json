@@ -9917,6 +9917,7 @@
   "update.no_notes": "此版本没有发布说明。",
   "update.package_hint": "此副本来自 {kind}。下载新软件包后用以下命令安装:",
   "update.popup_at_start": "启动时有更新则显示窗口",
+  "update.popup_at_start_tip": "发现更新版本时，每次启动自动打开一次“更新”窗口。关闭：仅在你需要时才打开。",
   "update.prefs_dev": "这是开发版本({version}),不检查更新。",
   "update.prefs_flatpak": "此副本({version})由 Flatpak 更新:运行 {command} 或使用软件中心。SolidLab 不会自行检查。",
   "update.prefs_label": "更新",

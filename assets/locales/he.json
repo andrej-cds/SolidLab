@@ -9917,6 +9917,7 @@
   "update.no_notes": "אין הערות לגרסה זו.",
   "update.package_hint": "עותק זה הגיע מ־{kind}. יש להוריד את החבילה החדשה ולהתקין אותה באמצעות:",
   "update.popup_at_start": "הצג חלון כשיש עדכון בהפעלה",
+  "update.popup_at_start_tip": "פותח את חלון העדכון מעצמו, פעם אחת בכל הפעלה, כשנמצאת גרסה חדשה יותר. כבוי: החלון נפתח רק לפי בקשתך.",
   "update.prefs_dev": "זוהי גרסת פיתוח ({version}): היא אינה בודקת עדכונים.",
   "update.prefs_flatpak": "Flatpak מעדכן עותק זה ({version}): יש להריץ {command} או להשתמש במרכז התוכנה. SolidLab אינו בודק עדכונים.",
   "update.prefs_label": "עדכונים",
