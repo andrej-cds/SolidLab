@@ -788,7 +788,8 @@ fn the_old_built_in_materials_keep_their_bytes_and_no_curated_name_takes_one() {
 }
 /// Old names no curated grade stands for yet: the grade's card has no density from a usable public
 /// page, so it is held back.
-const NO_GRADE_YET: &[&str] = &[];
+// CDS fork: the five 3D-printing filaments have no curated grade (they are generic filament rows).
+const NO_GRADE_YET: &[&str] = &["PLA (3D print)", "PETG (3D print)", "ABS (3D print)", "ASA (3D print)", "CF-Nylon (3D print)"];
 /// The 14 old entries' ids and revisions as they were before the curated entries. A revision hashes the
 /// entry's provenance too, so these follow the table's path (`crates/doc/embedded/...` since main's
 /// asset move); the values in them are unchanged.

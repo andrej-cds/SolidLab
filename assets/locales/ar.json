@@ -9213,6 +9213,7 @@
   "ui.scale": "تحجيم",
   "ui.screen_width_auto": "تلقائي",
   "ui.screen_width_mm": "عرض الشاشة لمقياس 1:1",
+  "ui.screen_width_tip": "عرض الشاشة المرئي بالميليمتر، تستخدمه عرض الحجم الحقيقي 1:1. القيمة 0 تقرأه من الشاشة.",
   "ui.screw_head": "رأس البرغي",
   "ui.second_rail": "الدليل الثاني",
   "ui.section_analysis": "تحليل المقطع",

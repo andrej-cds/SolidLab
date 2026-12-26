@@ -9213,6 +9213,7 @@
   "ui.scale": "שינוי קנה מידה",
   "ui.screen_width_auto": "אוטומטי",
   "ui.screen_width_mm": "רוחב המסך ל־1:1",
+  "ui.screen_width_tip": "רוחב המסך הנראה במילימטרים, שבו משתמשת התצוגה בגודל אמיתי 1:1. הערך 0 קורא אותו מהצג.",
   "ui.screw_head": "ראש הבורג",
   "ui.second_rail": "מסילה שנייה",
   "ui.section_analysis": "ניתוח חתך",

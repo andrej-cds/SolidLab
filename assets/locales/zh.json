@@ -9213,6 +9213,7 @@
   "ui.scale": "缩放",
   "ui.screen_width_auto": "自动",
   "ui.screen_width_mm": "1:1 的屏幕宽度",
+  "ui.screen_width_tip": "屏幕可见宽度（毫米），用于 1:1 实际大小视图。0 表示从显示器读取。",
   "ui.screw_head": "螺钉头",
   "ui.second_rail": "第二导轨",
   "ui.section_analysis": "截面分析",

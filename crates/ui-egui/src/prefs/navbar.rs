@@ -114,7 +114,12 @@ fn segment_control(ui: &mut egui::Ui, key: &str, selected: &mut usize, options: 
             })
         })
         .collect();
-    if ui_kit::segmented(ui, selected, &labels, ui_kit::Segments { intrinsic: matches!(key, "preview_as" | "shows"), ..Default::default() }) {
+    if ui_kit::segmented(
+        ui,
+        selected,
+        &labels,
+        ui_kit::Segments { intrinsic: matches!(key, "preview_as" | "shows"), proportional: key == "buttons", ..Default::default() },
+    ) {
         change(*selected);
     }
     if key == "preview_as" {

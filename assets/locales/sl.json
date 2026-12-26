@@ -11591,6 +11591,7 @@
   "ui.screen_unplaced": "{title}: zaslona ni mogoče razporediti na to ploskev; izberi bolj gladko ploskev",
   "ui.screen_width_auto": "Samodejno",
   "ui.screen_width_mm": "Širina zaslona za 1:1",
+  "ui.screen_width_tip": "Širina slike na zaslonu v milimetrih, ki jo uporablja pogled 1:1 v pravi velikosti. 0 prebere velikost iz monitorja.",
   "ui.screen_with_file": "{title} na ploskvi z {file} …",
   "ui.screw_head": "Glava vijaka",
   "ui.second_rail": "Drugo vodilo",

@@ -9213,6 +9213,7 @@
   "ui.scale": "Thay đổi tỷ lệ",
   "ui.screen_width_auto": "Tự động",
   "ui.screen_width_mm": "Chiều rộng màn hình cho 1:1",
+  "ui.screen_width_tip": "Chiều rộng hiển thị của màn hình tính bằng milimét, dùng cho chế độ xem kích thước thật 1:1. Giá trị 0 sẽ đọc từ màn hình.",
   "ui.screw_head": "Đầu vít",
   "ui.second_rail": "Đường ray dẫn hướng thứ hai",
   "ui.section_analysis": "Phân tích mặt cắt",

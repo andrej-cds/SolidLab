@@ -9213,6 +9213,7 @@
   "ui.scale": "尺度",
   "ui.screen_width_auto": "自動",
   "ui.screen_width_mm": "1:1 用の画面の幅",
+  "ui.screen_width_tip": "画面の表示幅（ミリメートル）。実寸の1:1表示で使います。0にするとモニターから読み取ります。",
   "ui.screw_head": "ボルト頭部",
   "ui.second_rail": "第2レール",
   "ui.section_analysis": "断面解析",
