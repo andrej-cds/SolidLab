@@ -2380,7 +2380,10 @@ mod tests {
                     assert_eq!((fill, ink), (accent.color, accent.on_fill(&t)), "dark={is_dark}: the yellow pill keeps its colour and dark ink");
                 } else {
                     // CDS fork: Dark's on-accent ink is dark (for the gold accent), so a fill it cannot read on takes the fill's own ink.
-                    assert!(ink == t.on_accent || ink == accent.on_fill(&t), "{tab:?} dark={is_dark}: the pill keeps the on-accent ink or the fill's own ink");
+                    assert!(
+                        ink == t.on_accent || ink == accent.on_fill(&t),
+                        "{tab:?} dark={is_dark}: the pill keeps the on-accent ink or the fill's own ink"
+                    );
                 }
             }
         }
