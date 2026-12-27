@@ -79,7 +79,7 @@
     <Property Id="ARPHELPLINK" Value="https://github.com/andrej-cds/SolidLab/issues" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="INSTALLFOLDER" Name="SolidCraft" />
+      <Directory Id="INSTALLFOLDER" Name="SolidLab" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
@@ -112,7 +112,7 @@
     <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderUser" Value="[SOLIDCRAFTUSERDIR]" After="SetInstallFolderMachine" Sequence="both"
         Condition="SOLIDCRAFTUSERDIR AND $(var.PerUser)" />
     <!-- Just for me, a first install: the user's own programs folder (FOLDERID_UserProgramFiles). -->
-    <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderUserDefault" Value="[LocalAppDataFolder]Programs\SolidCraft\" After="SetInstallFolderUser" Sequence="both"
+    <SetProperty Id="INSTALLFOLDER" Action="SetInstallFolderUserDefault" Value="[LocalAppDataFolder]Programs\SolidLab\" After="SetInstallFolderUser" Sequence="both"
         Condition="NOT INSTALLFOLDER AND $(var.PerUser)" />
 
     <!-- The wizard (full UI only; `/qn` and `/passive` skip it and take the command line as it is).
@@ -138,7 +138,7 @@
         Condition="SolidcraftUserUpgrade" />
     <!-- The two folders the scope page switches between; an earlier install's folder in each. -->
     <SetProperty Id="SolidcraftMachineFolder" Action="SetSolidcraftMachineFolder" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="ui" Condition="NOT $(var.PerUser)" />
-    <SetProperty Id="SolidcraftUserFolder" Action="SetSolidcraftUserFolder" Value="[LocalAppDataFolder]Programs\SolidCraft\" After="SetSolidcraftMachineFolder" Sequence="ui" />
+    <SetProperty Id="SolidcraftUserFolder" Action="SetSolidcraftUserFolder" Value="[LocalAppDataFolder]Programs\SolidLab\" After="SetSolidcraftMachineFolder" Sequence="ui" />
     <Property Id="SolidcraftScope" Value="machine" />
 
     <Feature Id="Main" Title="SolidLab" Level="1">
@@ -222,35 +222,37 @@
                write a non-advertised shortcut of this name, which the old removal does not touch,
                and an update keeps it in place. 0.42 shipped it as "SolidCraft CAD"; the RemoveFile
                below deletes that leftover so an install or upgrade does not leave two entries. -->
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="SolidCraft"
-              Description="SolidCraft parametric 3D CAD" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="SolidLab"
+              Description="SolidLab parametric 3D CAD" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
         </File>
         <RemoveFile Id="RemoveStartMenuShortcutCad" Directory="ProgramMenuFolder" Name="SolidCraft CAD.lnk" On="both" />
+        <!-- CDS: the shortcut is now "SolidLab.lnk"; delete the old "SolidCraft.lnk" so an upgrade leaves one entry. -->
+        <RemoveFile Id="RemoveStartMenuShortcutSolidCraft" Directory="ProgramMenuFolder" Name="SolidCraft.lnk" On="both" />
 
         <!-- .sc: SolidCraft's own format; SolidCraft is its default app. -->
-        <ProgId Id="Solidcraft.Design" Description="SolidCraft Design" Icon="SolidcraftExe" IconIndex="0">
+        <ProgId Id="Solidcraft.Design" Description="SolidLab Design" Icon="SolidcraftExe" IconIndex="0">
           <Extension Id="sc" ContentType="application/x-solidcraft">
             <Verb Id="open" Command="Open" TargetFile="SolidcraftExe" Argument="&quot;%1&quot;" />
           </Extension>
         </ProgId>
         <!-- Linked design files: the same container as .sc, named for what they hold, each with its
              own document icon (assets/icons/documents). SolidCraft is their default app. -->
-        <ProgId Id="Solidcraft.Part" Description="SolidCraft Part" Icon="PartIcon" IconIndex="0">
+        <ProgId Id="Solidcraft.Part" Description="SolidLab Part" Icon="PartIcon" IconIndex="0">
           <Extension Id="scprt" ContentType="application/x-solidcraft-part">
             <Verb Id="open" Command="Open" TargetFile="SolidcraftExe" Argument="&quot;%1&quot;" />
           </Extension>
         </ProgId>
-        <ProgId Id="Solidcraft.Assembly" Description="SolidCraft Assembly" Icon="AssemblyIcon" IconIndex="0">
+        <ProgId Id="Solidcraft.Assembly" Description="SolidLab Assembly" Icon="AssemblyIcon" IconIndex="0">
           <Extension Id="scasm" ContentType="application/x-solidcraft-assembly">
             <Verb Id="open" Command="Open" TargetFile="SolidcraftExe" Argument="&quot;%1&quot;" />
           </Extension>
         </ProgId>
-        <ProgId Id="Solidcraft.Drawing" Description="SolidCraft Drawing" Icon="DrawingIcon" IconIndex="0">
+        <ProgId Id="Solidcraft.Drawing" Description="SolidLab Drawing" Icon="DrawingIcon" IconIndex="0">
           <Extension Id="scdwg" ContentType="application/x-solidcraft-drawing">
             <Verb Id="open" Command="Open" TargetFile="SolidcraftExe" Argument="&quot;%1&quot;" />
           </Extension>
         </ProgId>
-        <ProgId Id="Solidcraft.DrawingTemplate" Description="SolidCraft Drawing Template" Icon="DrawingTemplateIcon" IconIndex="0">
+        <ProgId Id="Solidcraft.DrawingTemplate" Description="SolidLab Drawing Template" Icon="DrawingTemplateIcon" IconIndex="0">
           <Extension Id="scdwgt" ContentType="application/x-solidcraft-drawing-template">
             <Verb Id="open" Command="Open" TargetFile="SolidcraftExe" Argument="&quot;%1&quot;" />
           </Extension>
@@ -275,7 +277,7 @@
         <!-- Which version is installed, for the wizard's per-user update (SetPerUserUpgradeProduct). -->
         <RegistryValue Root="HKMU" Key="Software\SolidCraft" Name="ProductCode" Value="[ProductCode]" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\SolidCraft" Name="SortableVersion" Value="$(var.SortableVersion)" Type="string" />
-        <RemoveFile Id="RemoveUserStartMenuShortcut" Directory="ProgramMenuFolder" Name="SolidCraft.lnk" On="uninstall" />
+        <RemoveFile Id="RemoveUserStartMenuShortcut" Directory="ProgramMenuFolder" Name="SolidLab.lnk" On="uninstall" />
       </Component>
 
       <!-- The document icons the file types above show (several unversioned files: an explicit GUID, WIX0367). -->

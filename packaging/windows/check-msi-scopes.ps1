@@ -149,10 +149,10 @@ function Invoke-Msi([string[]] $Arguments, [string] $What) {
   Write-Host "==> msiexec $($Arguments -join ' ')  ->  $($p.ExitCode)  ($What)"
   return $p.ExitCode
 }
-$MachineDir = if ($Arch -eq 'x86') { "${env:ProgramFiles(x86)}\SolidCraft" } else { "$env:ProgramFiles\SolidCraft" }
-$UserDir = "$env:LOCALAPPDATA\Programs\SolidCraft"
-$MachineMenu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\SolidCraft.lnk"
-$UserMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\SolidCraft.lnk"
+$MachineDir = if ($Arch -eq 'x86') { "${env:ProgramFiles(x86)}\SolidLab" } else { "$env:ProgramFiles\SolidLab" }
+$UserDir = "$env:LOCALAPPDATA\Programs\SolidLab"
+$MachineMenu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\SolidLab.lnk"
+$UserMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\SolidLab.lnk"
 # The installed SolidCraft versions in one Windows Installer context: 4 all users, 2 this user
 # (unmanaged). Windows lists both in Programs and Features, and keeps a per-user product's
 # uninstall entry under HKLM too, so the context is what tells them apart.
@@ -166,6 +166,12 @@ function Get-Installed([int] $Context) {
     }
   }
   return ,$found
+}
+# The same while msiexec is still working. An upgrade registers the new product, then removes the old
+# one, so a product Windows just listed can be gone before its name is read, and the read throws. That
+# only means "not finished": the wait loops ask again, and the checks after them use Get-Installed.
+function Get-InstalledSoFar([int] $Context) {
+  try { return ,(Get-Installed $Context) } catch { return ,@() }
 }
 function Get-PathEntries([string] $Scope, [string] $Dir) {
   $path = [Environment]::GetEnvironmentVariable('PATH', $Scope)
@@ -284,7 +290,7 @@ $r = [ordered]@{ user = [Security.Principal.WindowsIdentity]::GetCurrent().Name 
 $r.admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 $p = Start-Process msiexec -ArgumentList '/i', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1', '/l*v', 'C:\sc-scope-test\user-install.log' -Wait -PassThru
 $r.perUserExit = $p.ExitCode
-$r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\SolidCraft\solidcraft.exe"
+$r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\SolidLab\solidcraft.exe"
 $r.perUserHandler = Test-Path 'HKCU:\Software\Classes\solidcraft\shell\open\command'
 $r.machineHandler = Test-Path 'HKLM:\Software\Classes\solidcraft'
 $p = Start-Process msiexec -ArgumentList '/x', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1' -Wait -PassThru
@@ -396,7 +402,7 @@ if ($Ui) {
   Send '{ENTER}'
   Save-Window 'wizard-5-ready'
   Send '{ENTER}'
-  for ($i = 0; $i -lt 120 -and -not ((Test-Path "$UserDir\solidcraft.exe") -and (Get-Installed 2).Count); $i++) { Start-Sleep -Milliseconds 500 }
+  for ($i = 0; $i -lt 120 -and -not ((Test-Path "$UserDir\solidcraft.exe") -and (Get-InstalledSoFar 2).Count); $i++) { Start-Sleep -Milliseconds 500 }
   Save-Window 'wizard-6-finish'
   Send '{ENTER}'
   $p.WaitForExit(60000) | Out-Null
@@ -410,7 +416,7 @@ if ($Ui) {
   Send '{ENTER}'
   Save-Window 'wizard-8-upgrade-ready'
   Send '{ENTER}'
-  for ($i = 0; $i -lt 120 -and ((Get-Installed 2) -notcontains '99.0.2'); $i++) { Start-Sleep -Milliseconds 500 }
+  for ($i = 0; $i -lt 120 -and ((Get-InstalledSoFar 2) -notcontains '99.0.2'); $i++) { Start-Sleep -Milliseconds 500 }
   Save-Window 'wizard-9-upgrade-finish'
   Send '{ENTER}'
   $p.WaitForExit(60000) | Out-Null

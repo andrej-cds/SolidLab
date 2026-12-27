@@ -150,7 +150,20 @@ fn mouse(app: &mut SolveApp, ui: &mut egui::Ui, t: &Tokens) {
         crate::scenario::publish_target("prefs:upright_orbit_unrolls", unrolls.rect);
         let mark = setting::mark_orbit_point(app, ui).backing_on_hover_text(tr!("nav.mark_orbit_point.help"));
         crate::scenario::publish_target("prefs:mark_orbit_point", mark.rect);
-        setting::radial_context_menu(app, ui).backing_on_hover_text(tr!("prefs.navigation.radial_help"));
+        let radial_label = solidcraft_ui_text::tr_label("Radial context menu");
+        if ui_kit::settings_search::visible(ui, &[radial_label, tr!(app, "radial.customize")]) {
+            ui_kit::settings_search::push_passthrough(ui);
+            ui.horizontal_wrapped(|ui| {
+                setting::radial_context_menu(app, ui).backing_on_hover_text(tr!("prefs.navigation.radial_help"));
+                let customize = ui_kit::button(ui, tr!(app, "radial.customize"), ui_kit::Button::Normal);
+                crate::scenario::publish_target("prefs:radial_customize", customize.rect);
+                if customize.clicked() {
+                    app.menu.radial_editor = true;
+                    app.menu.radial_editor_sketch = app.session.active_sketch.is_some();
+                }
+            });
+            ui_kit::settings_search::pop_passthrough(ui);
+        }
         setting::quick_menu_after_selection(app, ui);
         let label = tr!(app, "Middle double-click");
         let width = ui_kit::ContentWidth::label(ui, label);
@@ -279,6 +292,7 @@ fn orbit(app: &mut SolveApp, ui: &mut egui::Ui, t: &Tokens) {
             });
         });
         roll_key_row(app, ui, t);
+        level_key::row(app, ui, t);
     });
 }
 
@@ -334,11 +348,21 @@ fn wheel(app: &mut SolveApp, ui: &mut egui::Ui, t: &Tokens) {
             ui.allocate_ui_with_layout(egui::vec2(right, 0.0), egui::Layout::top_down(egui::Align::Min), |ui| {
                 setting::smooth_wheel_zoom(app, ui);
                 let touchpad = app.preferences.nav == TOUCHPAD_NAV;
-                ui.add_enabled_ui(!touchpad, |ui| {
-                    let response = ui_kit::checkbox(ui, tr!("ui.two_finger_scroll_pans"), &mut app.preferences.trackpad_pan)
-                        .backing_on_hover_text(if touchpad { tr!("nav.touchpad.scroll") } else { tr!("ui.trackpad_pan_tip") });
+                let gesture = app.preferences.nav == FREECAD_GESTURE_NAV;
+                let mut pans = if touchpad || gesture { false } else { app.preferences.trackpad_pan };
+                ui.add_enabled_ui(!touchpad && !gesture, |ui| {
+                    let response = ui_kit::checkbox(ui, tr!("ui.two_finger_scroll_pans"), &mut pans).backing_on_hover_text(if touchpad {
+                        tr!("nav.touchpad.scroll")
+                    } else if gesture {
+                        tr!("nav.freecad_gesture.scroll")
+                    } else {
+                        tr!("ui.trackpad_pan_tip")
+                    });
                     crate::scenario::publish_target("prefs:trackpad_pan", response.rect);
                 });
+                if !touchpad && !gesture {
+                    app.preferences.trackpad_pan = pans;
+                }
                 setting::orbit_reverse(app, ui);
                 if super::platform::shown(app, super::platform::Needs::TrackpadTwist) {
                     let twist = setting::trackpad_twist_turns(app, ui);
@@ -450,7 +474,10 @@ fn view(app: &mut SolveApp, ui: &mut egui::Ui, t: &Tokens) {
             ["ui.animation_speed", "prefs.home_fit_size"].into_iter().map(|id| ui_kit::ContentWidth::label(ui, app.tr_by_id(id))).fold(0.0, f32::max);
         ui_kit::settings_form(ui, width, |ui| {
             setting::look_at_speed(app, ui);
-            setting::screen_width_mm(app, ui);
+            let help = tr!(app, "ui.screen_width_tip").to_owned();
+            ui_kit::with_row_help(ui, &help, |ui| {
+                setting::screen_width_mm(app, ui);
+            });
             let (label, note) = (tr!(app, "prefs.home_fit_size").to_owned(), tr!(app, "prefs.home_fit_size_note").to_owned());
             ui_kit::row(ui, &label, |ui| {
                 let response = ui_kit::slider(

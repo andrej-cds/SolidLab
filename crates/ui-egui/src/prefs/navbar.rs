@@ -114,7 +114,12 @@ fn segment_control(ui: &mut egui::Ui, key: &str, selected: &mut usize, options: 
             })
         })
         .collect();
-    if ui_kit::segmented(ui, selected, &labels, ui_kit::Segments { intrinsic: matches!(key, "preview_as" | "shows"), ..Default::default() }) {
+    if ui_kit::segmented(
+        ui,
+        selected,
+        &labels,
+        ui_kit::Segments { intrinsic: matches!(key, "preview_as" | "shows"), proportional: key == "buttons", ..Default::default() },
+    ) {
         change(*selected);
     }
     if key == "preview_as" {
@@ -152,7 +157,8 @@ fn header_actions(app: &mut SolveApp, ui: &mut egui::Ui, state: &mut State) {
         ui_kit::settings_form(ui, 0.0, |ui| {
             ui_kit::row(ui, "", |ui| {
                 let mut visible = app.ui.show_navigation_bar;
-                let response = ui_kit::checkbox(ui, tr!(app, "navbar.custom.show"), &mut visible);
+                let response =
+                    ui_kit::checkbox(ui, tr!(app, "navbar.custom.show"), &mut visible).backing_on_hover_text(tr!(app, "navbar.custom.show_tip"));
                 scenario::publish_target("prefs:navbar:show", response.rect);
                 if response.changed() {
                     let _ = app.run("view.navigation_bar", json!({"visible":visible}));
@@ -320,7 +326,7 @@ fn inspector(app: &mut SolveApp, ui: &mut egui::Ui, state: &mut State) {
         return;
     };
     inspector_header(app, ui, state, index, slot);
-    if !slot.value_icons.is_empty() {
+    if navigation_bar_view::has_value_display(slot) {
         let mut selected = usize::from(app.preferences.navigation_bar.menu_display(slot.id) == MenuDisplay::IconOnly);
         segments(ui, "shows", &mut selected, &["navbar.custom.icon_value", "navbar.custom.icon_only"], |index| {
             app.preferences
