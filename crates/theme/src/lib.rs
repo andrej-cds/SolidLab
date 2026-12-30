@@ -2415,11 +2415,11 @@ mod tests {
         let rgb = |hex: u32| egui::Color32::from_rgb((hex >> 16) as u8, (hex >> 8) as u8, hex as u8);
         use super::AccentRamp::{Form, Mesh, Render, Sheet, Sketch, Surface};
         for (ramp, light, dark) in [
-            (Sketch, [0x057f45, 0x057f45, 0xedf7f1], [0x128d45, 0x46be78, 0x1f3b2b]),
+            (Sketch, [0x9a6d0a, 0x6e4e08, 0xf6ecd0], [0xa87812, 0xf0d28c, 0x58461e]),
             (Surface, [0xa45000, 0xa45000, 0xfbebd8], [0xb26a14, 0xe0914a, 0x45331e]),
             (Mesh, [0xe0b200, 0x8a6d00, 0xfff8dc], [0xc6a800, 0xd4b726, 0x41391a]),
             (Form, [0x7349cd, 0x7349cd, 0xeee8fa], [0x8a6fcc, 0xb39bee, 0x372f4f]),
-            (Sheet, [0x1e6f96, 0x1e6f96, 0xe1f0f7], [0x2a7fa8, 0x4fb3d9, 0x1f3a47]),
+            (Sheet, [0x96690a, 0x6e4e08, 0xf6ecd0], [0xe6b93c, 0xf0d28c, 0x58461e]),
             (Render, [0xa8326e, 0xa8326e, 0xf8e6ef], [0xc8588f, 0xe074ae, 0x402336]),
         ] {
             for (t, values) in [(super::Tokens::light(), light), (super::Tokens::dark(), dark)] {
@@ -2427,10 +2427,15 @@ mod tests {
                 assert_eq!(super::TabAccent::for_ramp(&t, ramp), super::TabAccent { color, ink, soft }, "{ramp:?}");
             }
             let accent = super::TabAccent::for_ramp(&super::Tokens::light(), ramp);
-            assert_eq!(accent.ink != accent.color, ramp == Mesh, "only light Mesh separates ink from fill");
+            // CDS fork: the gold Sketch and Sheet Metal tabs separate ink from fill too.
+            assert_eq!(
+                accent.ink != accent.color,
+                matches!(ramp, Mesh | Sketch | Sheet),
+                "only light Mesh, Sketch and Sheet Metal separate ink from fill"
+            );
         }
-        // These existing Model values intentionally take precedence over the board's proposal.
-        for (t, values) in [(super::Tokens::light(), [0x2678da, 0x1a507f, 0xd6e6fa]), (super::Tokens::dark(), [0x3a88ee, 0x9cc7f5, 0x2a466e])] {
+        // These existing Model values intentionally take precedence over the board's proposal (CDS fork: gold).
+        for (t, values) in [(super::Tokens::light(), [0x96690a, 0x6e4e08, 0xf6ecd0]), (super::Tokens::dark(), [0xe6b93c, 0xf0d28c, 0x58461e])] {
             let [color, ink, soft] = values.map(rgb);
             assert_eq!(super::TabAccent::for_ramp(&t, super::AccentRamp::Main), super::TabAccent { color, ink, soft });
         }
@@ -2440,9 +2445,9 @@ mod tests {
     fn a_fill_deepens_only_as_far_as_its_ink_needs() {
         let dark = super::Tokens::dark();
         let deeper = super::deepened_for(dark.on_accent, dark.accent).expect("Dark's accent deepens for its white ink");
-        assert_ne!(deeper, dark.accent);
+        // CDS fork: Dark's gold accent already reads with its dark ink, so it needs no deepening.
+        assert_eq!(deeper, dark.accent);
         assert!(super::contrast_ratio(dark.on_accent, deeper) >= 4.5);
-        assert!(super::contrast_ratio(dark.on_accent, super::darkened(dark.accent, 0.3)) >= super::contrast_ratio(dark.on_accent, deeper));
         let light = super::Tokens::light();
         assert_eq!(super::deepened_for(light.on_accent, light.form_primary_fill), Some(light.form_primary_fill), "a readable pair keeps its fill");
         let pale = egui::Color32::from_rgb(250, 250, 250);
@@ -2453,7 +2458,8 @@ mod tests {
     fn tab_pills_keep_white_ink_except_on_yellow() {
         let dark = super::Tokens::dark();
         let sketch = super::TabAccent::for_ramp(&dark, super::AccentRamp::Sketch);
-        assert_eq!(sketch.pill(&dark), (egui::Color32::from_rgb(0x11, 0x87, 0x42), dark.on_accent), "Dark's green deepens slightly for white");
+        // CDS fork: the Sketch tab is gold, so its pill keeps the gold fill with dark ink (upstream: green deepened for white).
+        assert_eq!(sketch.pill(&dark), (egui::Color32::from_rgb(0xa8, 0x78, 0x12), dark.on_accent), "Dark's gold keeps its fill for dark ink");
         for (is_dark, t) in [(false, super::Tokens::light()), (true, dark)] {
             for tab in super::AccentRamp::ALL {
                 let accent = super::TabAccent::for_ramp(&t, tab);
@@ -2463,7 +2469,11 @@ mod tests {
                 if tab == super::AccentRamp::Mesh {
                     assert_eq!((fill, ink), (accent.color, accent.on_fill(&t)), "dark={is_dark}: the yellow pill keeps its colour and dark ink");
                 } else {
-                    assert_eq!(ink, t.on_accent, "{tab:?} dark={is_dark}: the pill keeps the on-accent ink");
+                    // CDS fork: Dark's on-accent ink is dark (for the gold accent), so a fill it cannot read on takes the fill's own ink.
+                    assert!(
+                        ink == t.on_accent || ink == accent.on_fill(&t),
+                        "{tab:?} dark={is_dark}: the pill keeps the on-accent ink or the fill's own ink"
+                    );
                 }
             }
         }

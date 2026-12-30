@@ -1220,6 +1220,23 @@ fn body_of<'a>(st: &'a solidcraft_doc::ModelState, p: &Value, cmd: &str) -> Resu
     st.body(n).ok_or_else(|| bad(cmd, format!("no body `{n}`")))
 }
 
+/// Every face of `body` as solid.offset_face and its kin take them: its name, else a point on it.
+pub(crate) fn face_refs(s: &Session, body: &str) -> Result<Vec<Value>> {
+    let st = s.world_state()?;
+    let b = st.body(body).ok_or_else(|| bad("print.offset_body", format!("no body `{body}`")))?;
+    let names = solidcraft_doc::naming::face_names(b);
+    let spots = solidcraft_doc::naming::face_spots(b);
+    let tol = (b.body.size() * 2e-3).max(1e-3);
+    Ok(b.body
+        .faces(tol)?
+        .iter()
+        .filter_map(|f| match names.get(f.index).filter(|n| !n.is_empty()) {
+            Some(n) => Some(json!(n)),
+            None => spots.get(f.index).copied().flatten().map(|x| json!([x.point.x, x.point.y, x.point.z])),
+        })
+        .collect())
+}
+
 /// The model `model.edges` and `model.faces` list a body of: the one at the history marker, or
 /// with `at` the one the history holds right after that feature. A body missing there is refused
 /// with the feature's name.

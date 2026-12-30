@@ -149,10 +149,10 @@ function Invoke-Msi([string[]] $Arguments, [string] $What) {
   Write-Host "==> msiexec $($Arguments -join ' ')  ->  $($p.ExitCode)  ($What)"
   return $p.ExitCode
 }
-$MachineDir = if ($Arch -eq 'x86') { "${env:ProgramFiles(x86)}\SolidCraft" } else { "$env:ProgramFiles\SolidCraft" }
-$UserDir = "$env:LOCALAPPDATA\Programs\SolidCraft"
-$MachineMenu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\SolidCraft.lnk"
-$UserMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\SolidCraft.lnk"
+$MachineDir = if ($Arch -eq 'x86') { "${env:ProgramFiles(x86)}\SolidLab" } else { "$env:ProgramFiles\SolidLab" }
+$UserDir = "$env:LOCALAPPDATA\Programs\SolidLab"
+$MachineMenu = "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\SolidLab.lnk"
+$UserMenu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\SolidLab.lnk"
 # The installed SolidCraft versions in one Windows Installer context: 4 all users, 2 this user
 # (unmanaged). Windows lists both in Programs and Features, and keeps a per-user product's
 # uninstall entry under HKLM too, so the context is what tells them apart.
@@ -290,7 +290,7 @@ $r = [ordered]@{ user = [Security.Principal.WindowsIdentity]::GetCurrent().Name 
 $r.admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 $p = Start-Process msiexec -ArgumentList '/i', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1', '/l*v', 'C:\sc-scope-test\user-install.log' -Wait -PassThru
 $r.perUserExit = $p.ExitCode
-$r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\SolidCraft\solidcraft.exe"
+$r.perUserExe = Test-Path "$env:SystemDrive\Users\$([Environment]::UserName)\AppData\Local\Programs\SolidLab\solidcraft.exe"
 $r.perUserHandler = Test-Path 'HKCU:\Software\Classes\solidcraft\shell\open\command'
 $r.machineHandler = Test-Path 'HKLM:\Software\Classes\solidcraft'
 $p = Start-Process msiexec -ArgumentList '/x', 'C:\sc-scope-test\v1.msi', '/qn', 'ALLUSERS=2', 'MSIINSTALLPERUSER=1' -Wait -PassThru

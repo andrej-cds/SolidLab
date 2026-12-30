@@ -60,7 +60,7 @@ jobs:
   # Which tags this release gets, and `latest` moved at once when its image is in the registry already.
   release:
     if: ${{ !github.event.repository.private && (github.event_name == 'release' || inputs.tag != '') }}
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
@@ -127,7 +127,7 @@ jobs:
     if: ${{ !cancelled() && !github.event.repository.private && needs.release.result != 'failure' && needs.release.outputs.build != 'false' }}
     # The web app's release build takes about 55 minutes from cold on 2 vCPUs, past a 60-minute limit:
     # build it on the runner and with the time the Pages build has.
-    runs-on: blacksmith-8vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
       contents: read

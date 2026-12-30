@@ -131,6 +131,8 @@ pub fn canonical(text: &str) -> Result<String, String> {
 const KEPT_STAND_INS: &[(&str, &str)] = &[
     ("en", "cmd.ui.appBarCustomize"), // The label in crates/engine/src/cmd/edit.rs finds its translations by this text: change both together.
     ("en", "ui.trace_region_item"),   // The same for the label in crates/ui-egui/src/browser.rs.
+    ("sl", "cmd.ui.appBarCustomize"), // CDS: the Slovenian text of the same label.
+    ("sl", "ui.trace_region_item"),   // CDS: the Slovenian text of the same label.
 ];
 
 /// The typed stand-ins in a message, each with the sign to write. Text in backticks is code and

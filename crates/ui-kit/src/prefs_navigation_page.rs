@@ -49,6 +49,9 @@ pub trait PrefsHost {
     /// Rows the host draws below the wheel's zoom speed, in the same form (SolidCraft's Scroll
     /// wheel choice).
     fn wheel_rows(&mut self, _ui: &mut Ui) {}
+    /// Rows the host draws in the View settings form, below the animation speed (CDS: the screen
+    /// width the 1:1 view uses).
+    fn view_rows(&mut self, _ui: &mut Ui) {}
 }
 
 /// A setting the page draws only where the platform delivers it ([`PrefsHost::platform_delivers`]).
@@ -707,6 +710,7 @@ fn view(s: &mut NavigationSettings, host: &mut impl PrefsHost, ui: &mut Ui, t: &
                 })
                 .inner
             });
+            host.view_rows(ui);
             let (label, note) = (text("prefs.home_fit_size").to_owned(), text("prefs.home_fit_size_note").to_owned());
             crate::row(ui, &label, |ui| {
                 let response = crate::slider(

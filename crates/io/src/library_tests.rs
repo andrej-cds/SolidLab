@@ -471,18 +471,22 @@ fn the_built_in_library_has_fixed_ids_and_todays_values() {
     assert_eq!(library.read_only(), Some(&Reason::BuiltIn));
     assert_eq!(library.id(), Some(BUILT_IN_ID));
     let usable: Vec<&Entry> = library.entries().iter().filter_map(|l| l.entry().ok()).collect();
-    let ids: Vec<&str> = usable.iter().map(|e| e.id.as_str()).collect();
-    let mut sorted = ids.clone();
+    let all_ids: Vec<&str> = usable.iter().map(|e| e.id.as_str()).collect();
+    let mut sorted = all_ids.clone();
     sorted.sort_unstable();
     sorted.dedup();
-    assert_eq!(sorted.len(), ids.len(), "no id twice");
+    assert_eq!(sorted.len(), all_ids.len(), "no id twice");
+    // CDS fork: the five 3D-printing filaments are extra; upstream's own ids stay pinned below.
+    let is_cds = |id: &str| id.contains("3d-print");
+    assert_eq!(all_ids.iter().filter(|id| is_cds(id)).count(), 5, "the five CDS filaments");
+    let ids: Vec<&str> = all_ids.iter().copied().filter(|id| !is_cds(id)).collect();
     // Each entry names its table, with the licence ATTRIBUTION.md gives that table.
     assert!(usable.iter().all(|e| e.provenance.license == "MIT OR Apache-2.0"));
     let from = |source: &str| usable.iter().filter(|e| e.provenance.source_url.as_deref() == Some(source)).count();
     let starters = from("crates/doc/embedded/assets/appearances/starter_pack.rs");
     assert_eq!(
         [
-            from("crates/doc/embedded/assets/materials/library.rs"),
+            from("crates/doc/embedded/assets/materials/library.rs") - 5,
             from("crates/doc/embedded/assets/appearances/library.rs"),
             from("crates/doc/embedded/assets/appearances/opaque_finishes.rs"),
             starters,
@@ -586,8 +590,11 @@ fn the_built_in_library_has_fixed_ids_and_todays_values() {
         .iter()
         .filter(|e| e.provenance.source_url.as_deref() == Some(OLD_MATERIALS))
         .filter_map(|e| match &e.definition {
-            Definition::Material(m) => Some((m.name.as_str(), m.density_g_cm3, m.appearance.as_ref().map(|a| (a.color, a.opacity)))),
-            Definition::Appearance(_) => None,
+            // CDS fork: the five 3D-print filaments are extra; the 14 upstream names stay exactly as they were.
+            Definition::Material(m) if !m.name.contains("(3D print)") => {
+                Some((m.name.as_str(), m.density_g_cm3, m.appearance.as_ref().map(|a| (a.color, a.opacity))))
+            }
+            _ => None,
         })
         .collect();
     assert_eq!(
@@ -802,10 +809,12 @@ fn the_old_built_in_materials_keep_their_bytes_and_no_curated_name_takes_one() {
 }
 /// Old names no curated grade stands for yet: the grade's card has no density from a usable public
 /// page, so it is held back.
-const NO_GRADE_YET: &[&str] = &[];
+// CDS fork: the five 3D-printing filaments have no curated grade (they are generic filament rows).
+const NO_GRADE_YET: &[&str] = &["PLA (3D print)", "PETG (3D print)", "ABS (3D print)", "ASA (3D print)", "CF-Nylon (3D print)"];
 /// The 14 old entries' ids and revisions as they were before the curated entries. A revision hashes the
 /// entry's provenance too, so these follow the table's path (`crates/doc/embedded/...` since main's
 /// asset move); the values in them are unchanged.
+// CDS fork: the five 3D-printing filaments (PLA, PETG, ABS, ASA, CF-Nylon) are rows of the same table, so they are old entries too.
 const OLD_REVISIONS: &[(&str, &str)] = &[
     ("solidcraft.builtin/material-default", "ebfbe86dae32d0761c399d76ac653d156485050683126dbe5854f4e3aae38c8d"),
     ("solidcraft.builtin/material-steel", "e4a342975e5bafb4342a9901dd3bf48e39b350f4e8d3b4c4ed42b30fedc52d83"),
@@ -821,6 +830,11 @@ const OLD_REVISIONS: &[(&str, &str)] = &[
     ("solidcraft.builtin/material-polycarbonate", "62033e9ffba5ce446fa522e76550a33dd8c57478f59ab3dfa01662c24036ff7f"),
     ("solidcraft.builtin/material-oak", "1ee586db279fcda58ef538bc2109df57a56f4c48bfa17b3e520a3237b48cee82"),
     ("solidcraft.builtin/material-glass", "6ac1cbcc10b52f86048bc56d3baf7f0397554c66a43a8cdc12a00fb56d0689a6"),
+    ("solidcraft.builtin/material-pla-3d-print", "94d91ae1b26ab4e0995b93fe13a64bdbeb7db75335b48328c7da6e586a37b26e"),
+    ("solidcraft.builtin/material-petg-3d-print", "95875e24fadf0d279e895db97c177c77bc4f4af1f2145c4e8bd314b075a5ec9c"),
+    ("solidcraft.builtin/material-abs-3d-print", "15ee5e31201ab227c406109f35c1c9e6ec13c586baf545b378872ed4dbccdbf1"),
+    ("solidcraft.builtin/material-asa-3d-print", "fbd789a9da0b7a258f414240187935b7bfea95105fbe4f833faa53ae479bea41"),
+    ("solidcraft.builtin/material-cf-nylon-3d-print", "99d97a54982bafb1f3d3d3b506c5f930fd612f477a9c1d1e3b212b18739a1818"),
 ];
 
 /// Every curated value says what it promises, where it holds and where it was read, and the entry

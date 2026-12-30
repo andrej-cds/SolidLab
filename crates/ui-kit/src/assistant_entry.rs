@@ -71,9 +71,9 @@ pub fn assistant_entry(ui: &egui::Ui, response: &Response, state: AssistantEntry
 /// A number on a pill of `fill`, centred on `c`, with the bar's `ring` around it.
 fn count_pill(ui: &egui::Ui, c: egui::Pos2, ring: egui::Color32, count: usize, fill: egui::Color32) {
     let t = Tokens::get();
-    let galley = ui.painter().layout_no_wrap(count.to_string(), FontId::proportional(t.font_badge), t.app_bar);
+    let galley = ui.painter().layout_no_wrap(count.to_string(), FontId::proportional(t.font_badge), t.tab_on_fill_dark);
     let badge = Rect::from_center_size(c, vec2((galley.size().x + t.space_6).max(t.space_14), t.space_14));
     ui.painter().rect_filled(badge.expand(1.5), Tokens::outset_radius(f32::from(t.sketch_mode_radius), 1.5), ring);
     ui.painter().rect_filled(badge, t.sketch_mode_radius, fill);
-    ui.painter().galley(crate::text::centred_in(ui.painter(), &galley, badge.center()), galley, t.app_bar);
+    ui.painter().galley(crate::text::centred_in(ui.painter(), &galley, badge.center()), galley, t.tab_on_fill_dark);
 }

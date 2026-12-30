@@ -27,6 +27,11 @@ pub fn settings_row_help<R>(ui: &mut Ui, label: &str, help: &str, add: impl FnOn
     .inner
 }
 
+/// Attaches row guidance to whatever settings row `add` draws, when that row is built elsewhere.
+pub fn with_row_help<R>(ui: &mut Ui, help: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
+    ui.scope_builder(egui::UiBuilder::new().ui_stack_info(egui::UiStackInfo::default().with_tag_value(ROW_HELP, help.to_owned())), add).inner
+}
+
 /// A compound form's independently indexed editor, with a short caption above its control.
 pub fn settings_compound_field<R>(ui: &mut Ui, label: &str, caption: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
     let t = Tokens::get();

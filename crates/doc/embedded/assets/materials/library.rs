@@ -23,4 +23,10 @@ pub const MATERIALS: &[(&str, f64, Option<([u8; 3], f64)>)] = &[
     ("Polycarbonate", 1.20, Some(([196, 216, 232], 1.0))),
     ("Oak", 0.75, Some(([190, 146, 92], 1.0))),
     ("Glass", 2.50, Some(([170, 208, 218], 0.25))),
+    // 3D-printing filaments (CDS fork): the plastic's own density, as a solid printed part has it.
+    ("PLA (3D print)", 1.24, Some(([230, 185, 60], 1.0))),
+    ("PETG (3D print)", 1.27, Some(([120, 190, 210], 1.0))),
+    ("ABS (3D print)", 1.04, Some(([214, 70, 60], 1.0))),
+    ("ASA (3D print)", 1.07, Some(([235, 235, 228], 1.0))),
+    ("CF-Nylon (3D print)", 1.18, Some(([52, 52, 56], 1.0))),
 ];

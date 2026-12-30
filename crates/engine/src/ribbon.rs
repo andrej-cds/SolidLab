@@ -397,7 +397,17 @@ pub const SECTIONS: &[Section] = &[
         tab: "SKETCH",
         panel: "MODIFY",
         promoted: 3,
-        ids: &["sketch.trim", "sketch.offset", "sketch.fillet", "sketch.transform", "sketch.copy", "sketch.cut", "sketch.paste", "sketch.group.make"],
+        ids: &[
+            "sketch.trim",
+            "sketch.offset",
+            "print.offset_sketch",
+            "sketch.fillet",
+            "sketch.transform",
+            "sketch.copy",
+            "sketch.cut",
+            "sketch.paste",
+            "sketch.group.make",
+        ],
     },
     Section { tab: "SKETCH", panel: "PATTERN", promoted: 3, ids: &["sketch.mirror", "sketch.pattern.circular", "sketch.pattern.rectangular"] },
     Section {
@@ -467,6 +477,11 @@ pub const SECTIONS: &[Section] = &[
     Section { tab: "SHEET METAL", panel: "OUTPUT", promoted: 2, ids: &["sheet.export_dxf", "sheet.export_bend_table"] },
     Section { tab: "SHEET METAL", panel: "RULES", promoted: 1, ids: &["sheet.manage_rules"] },
     Section { tab: "SHEET METAL", panel: "CONFIGURE", promoted: 2, ids: CONFIGURE },
+    // The 3D PRINT tab (CDS fork): generators, print fixes and getting parts to the printer.
+    Section { tab: "3D PRINT", panel: "SKETCH", promoted: 1, ids: &["sketch.create"] },
+    Section { tab: "3D PRINT", panel: "CREATE", promoted: 4, ids: &["print.lego", "print.supershape", "print.airfoil", "print.infill"] },
+    Section { tab: "3D PRINT", panel: "MODIFY", promoted: 3, ids: &["print.vent", "print.dogbone", "print.offset_body", "material.assign"] },
+    Section { tab: "3D PRINT", panel: "OUTPUT", promoted: 3, ids: &["print.send", "print.export", "file.send_to_slicer", "assembly.bom"] },
     // A frame starts from a sketch of its lines; its profile sizes are often parameters.
     Section { tab: "WELDMENTS", panel: "SKETCH", promoted: 1, ids: &["sketch.create"] },
     Section {
@@ -541,6 +556,13 @@ const LEGACY_RENDER_SECTIONS: &[Section] = &[
 /// Compact source labels for painted big buttons only. Menus, search and tooltips
 /// retain the engine label. Route these through `tr_label`, like other UI labels.
 pub const RIBBON_LABELS: &[(&str, &str)] = &[
+    ("file.send_to_slicer", "To Slicer"),
+    ("print.airfoil", "Airfoil"),
+    ("print.dogbone", "Dogbone"),
+    ("print.export", "For Printing"),
+    ("print.offset_sketch", "Offset All"),
+    ("print.send", "Quick Send"),
+    ("print.supershape", "Supershape"),
     ("render.batch", "All Shots"),
     ("render.cancel", "Cancel"),
     ("render.export", "Export Image"),
