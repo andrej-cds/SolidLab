@@ -168,7 +168,6 @@ jobs:
       # dry runs from other branches mount a clone and never write back.
       # Not mounted while USE_SHARED_CACHE_RELEASE is 'false' (see env above); sccache then starts empty.
       - name: Mount the compiler cache
-        if: env.USE_SHARED_CACHE_RELEASE == 'true'
         uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
         if: false
         continue-on-error: true
